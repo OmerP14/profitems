@@ -17,12 +17,21 @@ const bolumler = [
 
   <section id="bu-site">
     <h2>Bu site ne kullanıyor?</h2>
-    <p>Bu site kendi çerezini kullanmaz. Ziyaretleri ölçen bir araç, reklam ya da takip kodu yoktur ve tarayıcına herhangi bir bilgi kaydedilmez. Bu yüzden sitede bir çerez onay penceresi görmezsin.</p>
+    <p>Sitenin çalışması için çerez gerekmez ve site kendi çerezini kullanmaz. Tek istisna, reklamlarımızı ölçmek için kullandığımız <strong>Meta Pixel</strong>'dir. Bu araç <strong>yalnızca sen izin verirsen</strong> yüklenir. Siteye ilk girdiğinde çıkan pencereden "Kabul et" ya da "Reddet" seçebilirsin. Reddedersen site aynen çalışır.</p>
+    <p>Verdiğin cevabı tekrar sormamak için seçimini ("kabul" ya da "ret") tarayıcının yerel depolama alanına kaydederiz. Bu kayıt yalnızca senin cihazında durur ve bize gönderilmez.</p>
     <p>Yazı tipleri, görseller ve videolar sitenin kendi sunucusundan yüklenir. Sitedeki asistan tamamen tarayıcında çalışır; yazdıkların hiçbir yere gönderilmez.</p>
   </section>
 
   <section id="ucuncu">
     <h2>Üçüncü taraf hizmetler</h2>
+    <h3>Meta Pixel (yalnızca iznin varsa)</h3>
+    <p>Meta Pixel, Meta Platforms'un (Facebook ve Instagram) bir ölçüm aracıdır. Instagram ve Facebook'taki reklamlarımızın siteye ziyaretçi getirip getirmediğini görmemizi sağlar. İzin verdiğinde:</p>
+    <ul>
+      <li>Meta, tarayıcına <code>_fbp</code> adlı bir çerez kaydeder (reklamdan gelirsen <code>_fbc</code> çerezi de kaydedilebilir). Bu çerezler 90 gün saklanır.</li>
+      <li>Ziyaret ettiğin sayfa, ziyaret zamanı, IP adresin ve tarayıcı bilgilerin Meta'ya gönderilir. Bu bilgiler Meta'nın yurt dışındaki sunucularında işlenir.</li>
+      <li>Meta bu bilgileri kendi <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener">gizlilik politikasına</a> göre işler. Facebook ya da Instagram hesabın varsa bu bilgiler hesabınla eşleştirilebilir.</li>
+    </ul>
+    <p>İzin vermezsen Pixel hiç yüklenmez ve Meta'ya bu siteden hiçbir bilgi gitmez.</p>
     <h3>Google Haritalar</h3>
     <p>İletişim sayfasındaki harita, sen "Haritayı göster" düğmesine dokunmadan yüklenmez. Dokunduğunda Google Haritalar'dan yüklenir; Google kendi çerezlerini ya da benzer teknolojileri kullanabilir ve IP adresin gibi teknik bilgileri alabilir. Bunlar Google'ın <a href="https://policies.google.com/privacy?hl=tr" target="_blank" rel="noopener">gizlilik politikasına</a> tabidir.</p>
     <h3>WhatsApp, Instagram ve yol tarifi bağlantıları</h3>
@@ -31,11 +40,13 @@ const bolumler = [
 
   <section id="kontrol">
     <h2>Nasıl kontrol edersin?</h2>
+    <p>Seçimini istediğin zaman değiştirebilir ya da verdiğin izni geri alabilirsin. Bunun için her sayfanın altındaki "Çerez tercihleri" bağlantısını ya da aşağıdaki düğmeyi kullanabilirsin. İznini geri aldığında Meta'nın çerezlerini tarayıcından sileriz ve Pixel bir daha yüklenmez.</p>
+    <p><button type="button" class="btn" data-cerez-ac>Çerez tercihlerini değiştir</button></p>
     <p>Tarayıcının ayarlarından çerezleri görebilir, silebilir ya da tamamen engelleyebilirsin. Google Haritalar'ın çerezlerini engellersen İletişim sayfasındaki harita düzgün çalışmayabilir; adres ve yol tarifi bağlantısı yine de kullanılabilir.</p>
   </section>
 
   <section id="degisiklik">
     <h2>Değişiklikler</h2>
-    <p>İleride siteye ziyaret ölçümü gibi bir araç eklenirse bu sayfa güncellenir ve gerekiyorsa senden onay istenir. Kişisel verilerinin nasıl işlendiği için <a href="/kvkk">KVKK aydınlatma metnine</a> bakabilirsin.</p>
+    <p>Siteye yeni bir ölçüm ya da reklam aracı eklenirse bu sayfa güncellenir ve araç yüklenmeden önce senden yeniden onay istenir. Kişisel verilerinin nasıl işlendiği için <a href="/kvkk">KVKK aydınlatma metnine</a> bakabilirsin.</p>
   </section>
 </YasalSayfa>

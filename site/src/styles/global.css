@@ -172,6 +172,34 @@ img, svg { display: block; max-width: 100%; }
 .footer__legal { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; margin: 0; padding: 0; }
 .footer__legal a { color: var(--on-dark-muted); text-underline-offset: 3px; }
 .footer__legal a:hover { color: #fff; }
+.footer__tercih {
+  padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: var(--on-dark-muted); text-decoration: underline; text-underline-offset: 3px;
+}
+.footer__tercih:hover { color: #fff; }
+
+/* Cookie choice box: bottom left, clear of the chat button; on phones it sits just above it */
+.cerez {
+  position: fixed; left: var(--margin); bottom: var(--margin); z-index: 11;
+  width: min(440px, calc(100vw - 2 * var(--margin)));
+  padding: 22px 22px 20px; background: #fff; color: var(--ink);
+  border-top: 5px solid var(--accent); box-shadow: 0 18px 48px rgba(0, 0, 0, .18);
+}
+.cerez[hidden], .menu-acik .cerez { display: none; }
+.cerez__baslik {
+  margin: 0 0 8px; text-transform: uppercase; font-style: italic; font-weight: 800;
+  font-variation-settings: "wdth" 62; font-size: 1.5rem; line-height: 1;
+}
+.cerez__metin { margin: 0 0 16px; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+.cerez__metin a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+.cerez__metin a:hover { color: var(--accent-deep); }
+.cerez__dugmeler { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cerez__dugmeler .btn { justify-content: center; }
+.btn--cizgi { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.btn--cizgi:hover { background: #e3e7ea; }
+@media (max-width: 600px) {
+  .cerez { bottom: calc(var(--margin) + 72px); }
+}
 
 /* light navigation for pages without the video stage */
 .nav--light { color: var(--ink); }

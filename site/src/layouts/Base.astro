@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Chat from '../components/Chat.astro';
 import Footer from '../components/Footer.astro';
+import Cerez from '../components/Cerez.astro';
 import { seo, dogrulama, menu } from '../data/seo';
 import { isletme, haritaLinki } from '../data/isletme';
 
@@ -98,28 +99,35 @@ const izVerisi = Astro.site && yol !== '/' && tur !== 'article' && !gizli ? {
 <link rel="preload" href="/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script is:inline>document.documentElement.classList.add('js');</script>
 <slot name="head" />
-<!-- Meta Pixel Code -->
+<!-- Meta Pixel: loads only after the visitor accepts it in the cookie box (KVKK: marketing cookies need explicit consent).
+     The choice lives in localStorage under "cerez-onayi" ("evet" / "hayir"); see components/Cerez.astro.
+     No <noscript> pixel: without JavaScript there is no way to ask, so nothing is sent. -->
 <script is:inline>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2440270729713092');
-fbq('track', 'PageView');
+(function () {
+  window.pixelYukle = function () {
+    if (window.fbq) return;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2440270729713092');
+    fbq('track', 'PageView');
+  };
+  var onay = null;
+  try { onay = localStorage.getItem('cerez-onayi'); } catch (e) {}
+  if (onay === 'evet') window.pixelYukle();
+})();
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2440270729713092&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
 </head>
 <body>
 <slot />
 <Footer />
 <Chat />
+<Cerez />
 <script>
 import { animate, press, scroll, inView } from 'motion';
 const tap = { type: 'spring', stiffness: 400, damping: 20 };

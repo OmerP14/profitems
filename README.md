@@ -38,7 +38,7 @@ The site is static (Astro), fast on mobile, and set up so the business can keep 
 - **SEO**: per-page title/description from one file (`src/data/seo.ts`), canonical URLs, an auto-generated sitemap with `lastmod` taken from each post's front matter, and JSON-LD for `HealthClub`, `Service`, `FAQPage`, `BlogPosting`, `BreadcrumbList` and `WebSite`.
 - **Security**: a strict Content Security Policy built with hashes. Astro hashes its bundled scripts, and a small custom integration (`csp-satir-ici.mjs`) hashes the remaining inline scripts after each build, so no `unsafe-inline` is needed for scripts. HSTS, frame, referrer and permissions headers are set in `vercel.json`.
 - **Performance**: the 3D engine is a lazy chunk loaded only when the story section gets close. The mannequin is a Meshopt-compressed GLB (~800 KB). Images use responsive WebP `srcset`s, CSS is inlined, and long-lived cache headers cover hashed assets.
-- **Privacy (KVKK)**: self-hosted fonts (no Google Fonts), no analytics or tracking cookies, an assistant that sends nothing, and a map that loads only when asked. KVKK notice and cookie policy pages are included.
+- **Privacy (KVKK)**: self-hosted fonts (no Google Fonts), the Meta Pixel loads only after the visitor accepts it in a cookie box (reject is as easy as accept, and consent can be withdrawn from the footer), an assistant that sends nothing, and a map that loads only when asked. KVKK notice and cookie policy pages are included.
 - **Motion**: a single orchestrated entrance with spring transitions (Motion), press feedback on every control, and full `prefers-reduced-motion` support.
 - **Content flags**: sections waiting on real photos (team, studio) are built and switched off with a flag, so they go live by editing one data file.
 

@@ -1,0 +1,55 @@
+---
+// Cookie choice box. Shown until the visitor decides; "Reddet" is as large and as easy as "Kabul et".
+// The choice is kept in localStorage ("cerez-onayi"), never sent anywhere. Any element with
+// data-cerez-ac (footer link, cookie policy page) opens the box again so consent can be withdrawn.
+// The pixel itself is loaded by window.pixelYukle, defined in layouts/Base.astro.
+---
+<div class="cerez" id="cerez" role="dialog" aria-labelledby="cerez-baslik" aria-describedby="cerez-metin" hidden>
+  <p class="cerez__baslik" id="cerez-baslik">Çerez tercihin</p>
+  <p class="cerez__metin" id="cerez-metin">
+    Instagram ve Facebook reklamlarımızın işe yarayıp yaramadığını ölçmek için Meta Pixel kullanmak istiyoruz.
+    İzin verirsen Meta tarayıcına bir çerez kaydeder ve ziyaretinle ilgili teknik bilgileri yurt dışındaki sunucularında işler.
+    İzin vermezsen site aynen çalışır. <a href="/cerez-politikasi">Ayrıntılar</a>
+  </p>
+  <div class="cerez__dugmeler">
+    <button type="button" class="btn" data-cerez="evet">Kabul et</button>
+    <button type="button" class="btn btn--cizgi" data-cerez="hayir">Reddet</button>
+  </div>
+</div>
+
+<script is:inline>
+(function () {
+  var kutu = document.getElementById('cerez');
+  if (!kutu) return;
+  var oku = function () { try { return localStorage.getItem('cerez-onayi'); } catch (e) { return null; } };
+  var yaz = function (v) { try { localStorage.setItem('cerez-onayi', v); } catch (e) {} };
+  var ac = function () { kutu.hidden = false; };
+  if (oku() !== 'evet' && oku() !== 'hayir') ac();
+
+  kutu.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cerez]');
+    if (!b) return;
+    var secim = b.getAttribute('data-cerez'), onceki = oku();
+    yaz(secim);
+    kutu.hidden = true;
+    if (secim === 'evet') {
+      if (window.pixelYukle) window.pixelYukle();
+    } else if (onceki === 'evet') {
+      // consent withdrawn: delete Meta's cookies and reload, so the pixel already running on this page stops
+      var alan = location.hostname.replace(/^www\./, '');
+      ['_fbp', '_fbc'].forEach(function (ad) {
+        document.cookie = ad + '=; Max-Age=0; path=/; domain=.' + alan;
+        document.cookie = ad + '=; Max-Age=0; path=/';
+      });
+      location.reload();
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-cerez-ac]')) return;
+    e.preventDefault();
+    ac();
+    kutu.querySelector('button').focus();
+  });
+})();
+</script>

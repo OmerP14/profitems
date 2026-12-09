@@ -48,7 +48,7 @@ Hiçbir şey sorulmadan seansa başlatılıyorsan bu bir uyarı işaretidir.
 
 ## 4. İlk seans nasıl planlanıyor?
 
-Yönergeye göre EMS'teki ciddi yan etkilerin büyük kısmı **yeni başlayanlarda** görülmüş. Bu yüzden ilk 8–10 hafta bir alışma dönemi olarak düşünülüyor. Bu dönemde uyarı daha düşük tutuluyor ve haftada bir seans öneriliyor.
+Yönergeye göre EMS'teki ciddi yan etkilerin büyük kısmı **yeni başlayanlarda** görülmüş. Bu yüzden ilk 8–10 hafta bir alışma dönemi olarak düşünülüyor. Bu dönemde uyarı daha düşük tutuluyor ve yavaş yavaş artırılıyor.
 
 İlk seansında uyarı en baştan yüksek açılıyorsa ya da "ne kadar çok o kadar iyi" deniyorsa dikkatli ol.
 

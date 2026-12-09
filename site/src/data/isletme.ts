@@ -8,6 +8,8 @@ export const isletme = {
   whatsapp: '905366613993',
   instagram: 'https://www.instagram.com/pro.fit.ems/',
   instagramKullanici: '@pro.fit.ems',
+  // Google İşletme Profili: Google'ın işletmeye verdiği kalıcı kimlik (paylaş linki https://share.google/bVOZUNvi5fLMHcrtJ buna açılır)
+  googleProfil: 'https://www.google.com/search?kgmid=/g/11x2725r9k',
   adres: {
     sokak: 'Kılınçarslan Mah., Urfa Sk., Şefik Can Cd. No:9C',
     ilce: 'Selçuklu',

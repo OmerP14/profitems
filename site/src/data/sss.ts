@@ -42,7 +42,7 @@ export const sss = [
   },
   {
     soru: 'Bir seans ne kadar sürer, haftada kaç kez gelmeliyim?',
-    cevap: 'Seans süresi ve haftalık plan hedefine göre belirlenir. Senin için en uygun planı öğrenmek için WhatsApp\'tan yazabilirsin.',
+    cevap: 'Seanslarımız genellikle 25 dakika sürer ve çoğu kişi haftada 2 kez gelir. Kesin planı hedefine göre birlikte belirleriz; senin için en uygun planı öğrenmek için WhatsApp\'tan yazabilirsin.',
   },
   {
     soru: 'Bel ya da boyun ağrım var, EMS yapabilir miyim?',

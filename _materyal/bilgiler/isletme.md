@@ -22,7 +22,7 @@ Kaynak: Instagram profili, Google Haritalar kaydı ve kullanıcı (16 Ekim 2026)
 - **EMS karakteri:** "EMS nasıl çalışır?" bölümünde 3D manken. Model: three.js örneklerindeki "Xbot" (Mixamo kaynaklı karakter), sadece duruş animasyonu bırakılıp sıkıştırıldı (`site/public/model/ems-manken.glb`, 806 KB). Kıyafet ve pedler kodla eklendi. WebGL olmayan cihazlarda kodla çizilmiş 2D figür gösterilir.
 - **Domain:** profitems.com (26 Ekim 2026).
 - **Google Haritalar (9 Aralık 2026):** İşletme profili kullanıcıya ait ve doğrulanmış (mavi onay). Adres (No:9C), telefon ve saatler doğru. Profildeki ad "PROFİT EMS SPOR SALONU(KONYA)", ana kategori "Zayıflatma hizmeti", 4,9 puan / 101 yorum. Google'ın yapay zeka özeti bazı kaynaklarda adresi "31A" olarak görüyor (muhtemelen Yandex).
-- **Instagram'dan:** 25 dakikalık seanslar, haftada 2 gün (kullanıcı 9 Aralık 2026: genel rutin bu; sitede "genellikle" diye yazıldı). Kimler yapamaz listesi kullanıcının isteğiyle genişletilmedi (yalnızca kalp pili)..
+- **Instagram'dan:** 25 dakikalık seanslar, haftada 2 gün (kullanıcı 9 Aralık 2026: genel rutin bu; sitede "genellikle" diye yazıldı). Kimler yapamaz listesi kullanıcının isteğiyle genişletilmedi (yalnızca kalp pili).
 
 ## Eksik / sorulacak
 

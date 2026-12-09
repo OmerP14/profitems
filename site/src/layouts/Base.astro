@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import Cerez from '../components/Cerez.astro';
 import { seo, dogrulama, menu } from '../data/seo';
 import { isletme, haritaLinki } from '../data/isletme';
+import { hizmetler } from '../data/hizmetler';
 
 // blog yazıları başlık/açıklamayı kendi dosyalarından verir; diğer sayfalar seo.ts'ten alır
 // gizli: Google'da listelenmesin (404 sayfası gibi)
@@ -37,7 +38,13 @@ const isletmeVerisi = {
   }],
   description: seo['/'].aciklama,
   ...(Astro.site ? { '@id': new URL('/#isletme', Astro.site).href, image: new URL('/img/paylasim.jpg', Astro.site).href, logo: new URL('/img/logo-google.png', Astro.site).href } : {}),
+  alternateName: ['Pro Fit EMS', `${isletme.adres.il} EMS stüdyosu`],
   areaServed: { '@type': 'City', name: 'Konya' },
+  // the five goals as the services Google can match to "Konya EMS zayıflama" and the like
+  makesOffer: hizmetler.map(h => ({
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: `${h.ad} için EMS`, description: h.metin },
+  })),
   hasMap: haritaLinki,
   sameAs: [isletme.instagram],
   ...(Astro.site ? { url: Astro.site.href } : {}),

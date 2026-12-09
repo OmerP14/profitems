@@ -5,7 +5,7 @@ import { ekipYayinda } from './ekip';
 
 export const seo: Record<string, { baslik: string; aciklama: string }> = {
   '/': {
-    baslik: 'Profit EMS | Konya EMS Stüdyosu – Selçuklu',
+    baslik: 'Konya EMS Stüdyosu | Profit EMS – Selçuklu',
     aciklama: "Konya Selçuklu'da EMS stüdyosu. Zayıflama, incelme, sıkılaşma, kas geliştirme, bel ve boyun ağrıları için EMS. Her gün 10:00–22:00.",
   },
   '/hizmetler': {

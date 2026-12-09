@@ -42,6 +42,7 @@ const hedefler = seritSirasi.map(id => hizmetler.find(h => h.id === id)!); // Y�
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__main">
       <h1 class="hero__title" id="hero-title">
+        <span class="hero__kicker">{isletme.adres.il} EMS stüdyosu · {isletme.adres.ilce}</span>{" "}
         <span class="line"><span>Akım</span></span>{" "}
         <span class="line"><span>senden</span></span>{" "}
         <span class="line line--hot"><span>yana<i>.</i></span></span>
@@ -175,7 +176,7 @@ const hedefler = seritSirasi.map(id => hizmetler.find(h => h.id === id)!); // Y�
   <section class="hg" aria-labelledby="hg-baslik">
     <div class="hg__head">
       <h2 class="hs-h2" id="hg-baslik" data-rise>Yüksek efor, hızlı sonuç</h2>
-      <p data-rise>Her hedefte kıyafetteki farklı pedler çalışır. Hangisi sana uygun, hizmetlerde ayrıntısıyla anlattık.</p>
+      <p data-rise>{isletme.adres.il} {isletme.adres.ilce}'daki EMS stüdyomuzda zayıflama, incelme, sıkılaşma, kas geliştirme ve bel-boyun ağrıları için çalışıyoruz. Her hedefte kıyafetteki farklı pedler çalışır; hangisi sana uygun, <a href="/hizmetler">hizmetlerde</a> ayrıntısıyla anlattık.</p>
     </div>
     <!-- tall photographs side by side; the one pointed at opens wide, the others make room -->
     <div class="gcs">
@@ -302,7 +303,7 @@ const hedefler = seritSirasi.map(id => hizmetler.find(h => h.id === id)!); // Y�
 
   <!-- 5 · where we are and whether we are open right now -->
   <section class="hv" aria-labelledby="hv-baslik">
-    <h2 class="hs-h2 hv__title" id="hv-baslik" data-rise>{isletme.adres.ilce}'dayız</h2>
+    <h2 class="hs-h2 hv__title" id="hv-baslik" data-rise>{isletme.adres.il} {isletme.adres.ilce}'dayız</h2>
     <div class="hv__grid">
       <div data-rise>
         <p class="hv__label">Adres</p>

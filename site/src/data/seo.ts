@@ -49,7 +49,7 @@ export const seo: Record<string, { baslik: string; aciklama: string }> = {
 export const dogrulama = {
   google: '',
   bing: '',
-  yandex: '',
+  yandex: '6f5903fffbbfb88b',
 };
 
 // IndexNow anahtarı: Bing ve Yandex'e "bu sayfalar değişti" diye anında haber vermek için.

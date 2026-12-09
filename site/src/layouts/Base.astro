@@ -96,6 +96,7 @@ const izVerisi = Astro.site && yol !== '/' && tur !== 'article' && !gizli ? {
 <meta name="twitter:description" content={sayfa.aciklama}>
 {dogrulama.google && <meta name="google-site-verification" content={dogrulama.google}>}
 {dogrulama.bing && <meta name="msvalidate.01" content={dogrulama.bing}>}
+{dogrulama.yandex && <meta name="yandex-verification" content={dogrulama.yandex}>}
 <script type="application/ld+json" set:html={JSON.stringify(isletmeVerisi)} />
 {yol === '/' && siteVerisi && <script type="application/ld+json" set:html={JSON.stringify(siteVerisi)} />}
 {izVerisi && <script type="application/ld+json" set:html={JSON.stringify(izVerisi)} />}

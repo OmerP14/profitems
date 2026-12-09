@@ -42,13 +42,19 @@ export const seo: Record<string, { baslik: string; aciklama: string }> = {
   },
 };
 
-// Google Search Console / Bing Webmaster doğrulama kodları.
-// "HTML etiketi" yöntemini seçince verilen <meta ... content="BURASI"> içindeki kodu tırnakların arasına yapıştır.
-// Boş bırakılırsa sayfaya hiçbir şey eklenmez. (Search Console'da "Alan adı" mülkü DNS ile doğrulanırsa buna gerek kalmaz.)
+// Google Search Console / Bing Webmaster / Yandex Webmaster doğrulama kodları.
+// "HTML etiketi" ("Meta etiketi") yöntemini seçince verilen <meta ... content="BURASI"> içindeki kodu tırnakların arasına yapıştır.
+// Boş bırakılırsa sayfaya hiçbir şey eklenmez. (Search Console'da "Alan adı" mülkü DNS ile doğrulanırsa buna gerek kalmaz;
+// Bing'e Search Console'dan "içe aktar" ile girilirse Bing koduna da gerek kalmaz.)
 export const dogrulama = {
   google: '',
   bing: '',
+  yandex: '',
 };
+
+// IndexNow anahtarı: Bing ve Yandex'e "bu sayfalar değişti" diye anında haber vermek için.
+// Aynı ad ve içerikle public/ klasöründe bir .txt dosyası durur; ikisi birlikte değişmeli.
+export const indexNowAnahtari = '5df50f55f58df3662459bb1afed47542';
 
 // Menüde görünen sayfalar. Yeni sayfa bitince buraya eklenir.
 export const menu = [

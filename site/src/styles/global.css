@@ -178,6 +178,27 @@ img, svg { display: block; max-width: 100%; }
 }
 .footer__tercih:hover { color: #fff; }
 
+/* Maker's mark: a quiet signature under a hairline, linking to the designer's portfolio */
+.footer__imza { margin-top: 32px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .1); display: flex; justify-content: center; }
+.footer__imza a { display: inline-flex; align-items: center; gap: 14px; padding: 6px 10px 6px 6px; border-radius: 999px; color: #fff; }
+.footer__imza a:hover { color: #fff; }
+.footer__imza-mark {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .22); background: linear-gradient(145deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0));
+  transition: border-color .4s var(--ease-out), color .4s var(--ease-out), transform .6s var(--ease-out);
+}
+.footer__imza-metin { display: grid; gap: 2px; line-height: 1.2; }
+.footer__imza-ust { font-size: .6875rem; letter-spacing: .18em; text-transform: uppercase; color: var(--on-dark-muted); }
+.footer__imza-ad { font-size: var(--step-small); color: var(--on-dark-muted); }
+.footer__imza-ad strong { font-weight: 600; color: #fff; letter-spacing: .01em; }
+.footer__imza-ok { font-size: .875rem; color: var(--on-dark-muted); transition: transform .4s var(--ease-out), color .4s var(--ease-out); }
+.footer__imza a:hover .footer__imza-mark, .footer__imza a:focus-visible .footer__imza-mark { border-color: var(--accent); color: var(--accent); transform: rotate(-12deg); }
+.footer__imza a:hover .footer__imza-ok, .footer__imza a:focus-visible .footer__imza-ok { color: #fff; transform: translate(3px, -3px); }
+@media (prefers-reduced-motion: reduce) {
+  .footer__imza-mark, .footer__imza-ok { transition: none; }
+  .footer__imza a:hover .footer__imza-mark, .footer__imza a:hover .footer__imza-ok { transform: none; }
+}
+
 /* Cookie choice box: bottom left, clear of the chat button; on phones it sits just above it */
 .cerez {
   position: fixed; left: var(--margin); bottom: var(--margin); z-index: 11;

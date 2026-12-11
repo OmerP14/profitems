@@ -71,7 +71,7 @@ const belgeAlt = (ad: string, b: (typeof ekip)[number]['belgeler'][number]) =>
     <div class="kb__sekme" role="tablist" aria-label="Hoca seç">
       {ekip.map((h, i) => (
         <button class="kb__tab" type="button" role="tab" id={`kbt-${h.id}`} aria-controls={`belge-${h.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-id={h.id}>
-          <span class="kb__av"><img src={`/img/ekip/${h.id}-yuz.webp`} alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+          <span class="kb__av"><img src={`/img/ekip/${h.id}-yuz.webp`} alt={`${h.ad} yüz fotoğrafı`} width="200" height="200" loading="lazy" decoding="async"></span>
           <span class="kb__tab-ad">{h.kisaAd}</span>
           <span class="kb__tab-say">{h.belgeler.length} belge</span>
         </button>
@@ -110,7 +110,7 @@ const belgeAlt = (ad: string, b: (typeof ekip)[number]['belgeler'][number]) =>
   <!-- one shared viewer for every certificate and photo, at full resolution -->
   <dialog class="lb" id="lb" aria-label="Büyük görünüm">
     <form method="dialog"><button class="lb__kapat" aria-label="Kapat">✕</button></form>
-    <img class="lb__img" alt="" decoding="async">
+    <img class="lb__img" alt="Seçilen belgenin büyük görünümü" decoding="async">
     <p class="lb__cap"></p>
   </dialog>
 

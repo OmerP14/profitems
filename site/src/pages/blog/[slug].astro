@@ -5,6 +5,7 @@ import Nav from '../../components/Nav.astro';
 import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
 import { isletme, whatsappLinki } from '../../data/isletme';
 import { yazilar, okumaSuresi, tarihYaz, type Yazi } from '../../data/blog';
+import { ekip } from '../../data/ekip';
 
 export async function getStaticPaths() {
   const hepsi = await yazilar();
@@ -17,6 +18,10 @@ const d = yazi.data;
 const yol = `/blog/${yazi.id}`;
 const digerleri = hepsi.filter(y => y.id !== yazi.id).slice(0, 3);
 const gun = d.tarih.toISOString().slice(0, 10);
+// yazar: frontmatter'daki hoca; belirtilmemişse yazı ekibin adına yayımlanır
+const hoca = d.yazar ? ekip.find(h => h.id === d.yazar) : undefined;
+const yazarAdi = hoca ? hoca.ad : `${isletme.ad} ekibi`;
+const ekipSayfasi = Astro.site ? new URL('/ekibimiz', Astro.site).href : undefined;
 
 const yaziVerisi = {
   '@context': 'https://schema.org',
@@ -26,7 +31,9 @@ const yaziVerisi = {
   datePublished: gun,
   dateModified: (d.guncelleme ?? d.tarih).toISOString().slice(0, 10),
   inLanguage: 'tr-TR',
-  author: { '@type': 'Organization', name: isletme.ad, ...(Astro.site ? { url: Astro.site.href } : {}) },
+  author: hoca
+    ? { '@type': 'Person', name: hoca.ad, jobTitle: hoca.unvan, worksFor: { '@type': 'Organization', name: isletme.ad }, ...(ekipSayfasi ? { url: ekipSayfasi } : {}) }
+    : { '@type': 'Organization', name: yazarAdi, ...(ekipSayfasi ? { url: ekipSayfasi } : {}) },
   publisher: { '@type': 'Organization', name: isletme.ad, ...(Astro.site ? { logo: { '@type': 'ImageObject', url: new URL('/img/logo-google.png', Astro.site).href } } : {}) },
   ...(Astro.site ? { image: new URL(d.kapak, Astro.site).href, mainEntityOfPage: new URL(yol, Astro.site).href } : {}),
 };
@@ -49,7 +56,7 @@ const yaziVerisi = {
     <header class="p-head">
       <a class="back" href="/blog">Tüm yazılar</a>
       <h1 class="p-title"><span class="line"><span>{d.baslik}</span></span></h1>
-      <p class="meta" data-rise><time datetime={gun}>{tarihYaz(d.tarih)}</time><span>{okumaSuresi(yazi)} dakikalık okuma</span></p>
+      <p class="meta" data-rise><span class="meta__yazar">Yazan: <a href="/ekibimiz" rel="author">{yazarAdi}</a>{hoca && <>, {hoca.unvan.toLocaleLowerCase('tr')}</>}</span><time datetime={gun}>{tarihYaz(d.tarih)}</time><span>{okumaSuresi(yazi)} dakikalık okuma</span></p>
     </header>
 
     <figure class="p-cover" data-rise>
@@ -76,7 +83,7 @@ const yaziVerisi = {
       <nav class="p-end__more" aria-label="Diğer yazılar">
         <p class="p-end__label">Diğer yazılar</p>
         <ul>
-          {digerleri.map(y => <li><a href={`/blog/${y.id}`}><img src={y.data.kapak} alt="" width="1440" height="1080" loading="lazy" decoding="async"><span>{y.data.baslik}</span></a></li>)}
+          {digerleri.map(y => <li><a href={`/blog/${y.id}`}><img src={y.data.kapak} alt={y.data.kapakAlt} width="1440" height="1080" loading="lazy" decoding="async"><span>{y.data.baslik}</span></a></li>)}
         </ul>
       </nav>
     )}
@@ -98,6 +105,7 @@ const yaziVerisi = {
   .p-title .line { display: block; overflow: hidden; padding: .03em .06em .02em 0; }
   .p-title .line > span { display: inline-block; }
   .meta { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; font-size: var(--step-small); font-weight: 600; color: var(--muted); }
+  .meta__yazar a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
   .p-cover { margin: 0 0 96px; }
   .p-cover img { width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 35%; clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); }

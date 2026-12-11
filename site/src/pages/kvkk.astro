@@ -32,8 +32,9 @@ const bolumler = [
     </ul>
     <h3>Sağlık bilgisi</h3>
     <p>EMS'e başlamadan önce sana uygun olup olmadığını değerlendirmek için kalp pilin olup olmadığını sorarız. Sağlık bilgisi KVKK'ya göre özel nitelikli kişisel veridir; yalnızca açık rızanla ve bu amaçla işlenir.</p>
+    {yasal.saglikRiza && <p>{yasal.saglikRiza}</p>}
     <h3>Siteyi ziyaret ettiğinde</h3>
-    <p>Bu sitede form yoktur ve site kendi çerezini kullanmaz. Siteyi barındıran sunucu, güvenlik amacıyla IP adresi, tarayıcı bilgisi ve ziyaret zamanı gibi teknik kayıtlar tutabilir. Sitedeki asistan tamamen tarayıcında çalışır; yazdıkların bize gönderilmez.</p>
+    <p>Bu sitede form yoktur ve site kendi çerezini kullanmaz. Siteyi barındıran {yasal.hosting ? <>firmanın ({yasal.hosting}) sunucuları</> : 'sunucu'}, güvenlik amacıyla IP adresi, tarayıcı bilgisi ve ziyaret zamanı gibi teknik kayıtlar tutabilir. Sitedeki asistan tamamen tarayıcında çalışır; yazdıkların bize gönderilmez.</p>
     <p><strong>Meta Pixel</strong> yalnızca çerez penceresinde izin verirsen çalışır. İzin verirsen ziyaret ettiğin sayfalar, ziyaret zamanı, IP adresin, tarayıcı bilgilerin ve Meta çerezindeki tanımlayıcı Meta'ya gönderilir. Ayrıntılar için <a href="/cerez-politikasi">çerez politikası</a>.</p>
   </section>
 
@@ -61,10 +62,10 @@ const bolumler = [
     <ul>
       <li>Yasal bir zorunluluk olduğunda, yetkili kamu kurum ve kuruluşlarıyla</li>
       <li>Fatura ve muhasebe işleri için mali müşavirimizle</li>
-      <li>Randevu ve hatırlatma SMS'leri için SMS gönderim hizmeti sağlayıcısıyla, yalnızca telefon numaran ve randevu bilginle sınırlı olarak</li>
+      <li>Randevu ve hatırlatma SMS'leri için SMS gönderim hizmeti sağlayıcımızla{yasal.smsSaglayici ? <> ({yasal.smsSaglayici})</> : null}, yalnızca telefon numaran ve randevu bilginle sınırlı olarak</li>
       <li>Bize WhatsApp ya da Instagram'dan yazdığında mesajların bu hizmetleri sağlayan şirketin (Meta) sunucularında işlenir; bu sunucular yurt dışında olabilir</li>
       <li>İletişim sayfasındaki haritayı açtığında harita Google Haritalar'dan yüklenir ve Google teknik bilgilerini (IP adresi gibi) alabilir</li>
-      <li>Siteyi barındıran hizmet sağlayıcıyla, teknik kayıtlarla sınırlı olarak</li>
+      <li>Siteyi barındıran hizmet sağlayıcıyla{yasal.hosting ? <> ({yasal.hosting})</> : null}, teknik kayıtlarla sınırlı olarak; bu firmanın sunucuları yurt dışında olabilir</li>
       <li>Çerez penceresinde izin verdiysen, reklam ölçümü için Meta Platforms ile; bu veriler Meta'nın yurt dışındaki sunucularında işlenir</li>
     </ul>
     <p>Kişisel verilerin satılmaz. Reklam ölçümü için Meta ile paylaşım yalnızca iznin varsa yapılır.</p>

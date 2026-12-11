@@ -44,8 +44,8 @@ const hizmetVerisi = Astro.site ? {
       <div class="h-show__win">
         {/* only the first photograph loads with the page; the other three follow once it has finished loading */}
         {hizmetler.map((h, i) => i === 0
-          ? <img class="h-show__img is-on" data-id={h.id} src={h.gorsel} srcset={h.srcset} sizes="(max-width: 860px) 68vw, 41vw" alt="" style={`object-position:${h.odak}`} width={h.boyut[0]} height={h.boyut[1]} decoding="async" fetchpriority="high">
-          : <img class="h-show__img" data-id={h.id} data-src={h.gorsel} data-srcset={h.srcset} sizes="(max-width: 860px) 68vw, 41vw" alt="" style={`object-position:${h.odak}`} width={h.boyut[0]} height={h.boyut[1]} decoding="async">)}
+          ? <img class="h-show__img is-on" data-id={h.id} src={h.gorsel} srcset={h.srcset} sizes="(max-width: 860px) 68vw, 41vw" alt={h.alt} style={`object-position:${h.odak}`} width={h.boyut[0]} height={h.boyut[1]} decoding="async" fetchpriority="high">
+          : <img class="h-show__img" data-id={h.id} data-src={h.gorsel} data-srcset={h.srcset} sizes="(max-width: 860px) 68vw, 41vw" alt={h.alt} style={`object-position:${h.odak}`} width={h.boyut[0]} height={h.boyut[1]} decoding="async">)}
       </div>
       <p class="h-show__zones"><strong>Çalışan bölgeler</strong><span>{hizmetler[0].bolgeler}</span></p>
     </div>

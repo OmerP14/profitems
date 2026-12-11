@@ -14,6 +14,7 @@ const blog = defineCollection({
     kapak: z.string(),                    // public/ altındaki görsel, ör. /img/blog/konya-mevlana.webp
     kapakAlt: z.string(),                 // görselde ne olduğunu anlatan cümle
     kapakKaynak: z.string().optional(),   // arşiv görseli ise kaynak ve lisans satırı
+    yazar: z.enum(['melisa', 'sude', 'nisa', 'emine']).optional(), // yazıyı yazan hoca (src/data/ekip.ts'teki id); boşsa "Profit EMS ekibi" yazar
     taslak: z.boolean().default(false),   // true ise yayında görünmez (bilgisayarda görünür)
   }),
 });

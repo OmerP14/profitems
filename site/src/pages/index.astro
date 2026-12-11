@@ -24,7 +24,7 @@ const dalga = (() => {
   }
   return { d, w: x };
 })();
-// the band's own order, as the business asked: zayıflama, sıkılaşma, incelme, kas gelişimi, bel ve boyun
+// the band's own order, as the business asked: zayıflama, sıkılaşma, incelme, kas geliştirme, bel ve boyun
 const seritSirasi = ['zayiflama', 'sikilasma', 'incelme', 'kas-gelistirme', 'bel-boyun'];
 const serit = [...seritSirasi.map(id => kisaAd(hizmetler.find(h => h.id === id)!)), `Her gün ${acilis}–${kapanis}`, `${isletme.adres.ilce} / ${isletme.adres.il}`];
 const hedefler = seritSirasi.map(id => hizmetler.find(h => h.id === id)!); // Yüksek efor bölümü: sıkılaşma incelmeden önce
@@ -85,7 +85,7 @@ const hedefler = seritSirasi.map(id => hizmetler.find(h => h.id === id)!); // Y�
         </li>
         <li class="story__step">
           <p class="story__big">Sen hareket ettikçe.</p>
-          <p>Kas uyarımı sağlandıkça full body tarzında, tüm kas grupları için hareketler yapılır: squat, lunge, lateral raise, leg raise ve plank gibi.</p>
+          <p>Kas uyarımı sağlandıkça bütün vücudu, yani tüm kas gruplarını birlikte çalıştıran hareketler yapılır: squat, lunge, lateral raise, leg raise ve plank gibi.</p>
         </li>
         <li class="story__step">
           <p class="story__big">Sıra sende.</p>
@@ -182,7 +182,7 @@ const hedefler = seritSirasi.map(id => hizmetler.find(h => h.id === id)!); // Y�
     <div class="gcs">
       {hedefler.map((h, i) => (
         <a class:list={['gc', { 'is-on': i === 0 }]} href={`/hizmetler#${h.id}`} data-rise>
-          <img src={h.gorsel} srcset={h.srcset} sizes="44vw" alt="" width={h.boyut[0]} height={h.boyut[1]} loading="lazy" decoding="async" style={`object-position:${h.odak}`}>
+          <img src={h.gorsel} srcset={h.srcset} sizes="44vw" alt={h.alt} width={h.boyut[0]} height={h.boyut[1]} loading="lazy" decoding="async" style={`object-position:${h.odak}`}>
           <span class="gc__fig" aria-hidden="true"><BolgeFigur zones={h.bolge} /></span>
           <span class="gc__t"><b>{h.ad}</b><span>{h.bolgeler}</span></span>
         </a>
@@ -193,7 +193,7 @@ const hedefler = seritSirasi.map(id => hizmetler.find(h => h.id === id)!); // Y�
         {hedefler.map((h, i) => (
           <li class:list={['rail__c', { 'is-on': i === 0 }]}>
             <a class="rail__a" href={`/hizmetler#${h.id}`}>
-              <img src={h.gorsel} srcset={h.srcset} sizes="78vw" alt="" width={h.boyut[0]} height={h.boyut[1]} loading="lazy" decoding="async" style={`object-position:${h.odak}`}>
+              <img src={h.gorsel} srcset={h.srcset} sizes="78vw" alt={h.alt} width={h.boyut[0]} height={h.boyut[1]} loading="lazy" decoding="async" style={`object-position:${h.odak}`}>
               <span class="rail__fig" aria-hidden="true"><BolgeFigur zones={h.bolge} /></span>
               <span class="rail__ad">{kisaAd(h)}</span>
               <span class="rail__alt">{h.bolgeler}</span>
@@ -233,7 +233,7 @@ const hedefler = seritSirasi.map(id => hizmetler.find(h => h.id === id)!); // Y�
       <ul class="serit">
         {ekip.map((h, i) => (
           <li class:list={['serit__p', { 'is-on': i === 0 }]}>
-            <img src={`/img/ekip/${h.id}-720.webp`} alt="" width={h.fotoGenislik} height={h.fotoYukseklik} loading="lazy" decoding="async" style={`object-position:${h.odak}`}>
+            <img src={`/img/ekip/${h.id}-720.webp`} alt={h.ad ? `${h.ad}, Profit EMS antrenörü` : 'Profit EMS antrenörü'} width={h.fotoGenislik} height={h.fotoYukseklik} loading="lazy" decoding="async" style={`object-position:${h.odak}`}>
             <span class="serit__kisa" aria-hidden="true">{h.kisaAd}</span>
             <button class="serit__sec" type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{h.ad || 'Yakında'}</button>
           </li>
@@ -277,7 +277,7 @@ const hedefler = seritSirasi.map(id => hizmetler.find(h => h.id === id)!); // Y�
           {digerYazilar.map(y => (
             <li data-rise>
               <a href={`/blog/${y.id}`}>
-                <span class="hp__thumb"><img src={y.data.kapak} alt="" width="2000" height="1500" loading="lazy" decoding="async"></span>
+                <span class="hp__thumb"><img src={y.data.kapak} alt={y.data.kapakAlt} width="2000" height="1500" loading="lazy" decoding="async"></span>
                 <span class="hp__row">
                   <span class="hp__date">{tarihYaz(y.data.tarih)}</span>
                   <span class="hp__title hp__title--s">{y.data.baslik}</span>
@@ -411,7 +411,7 @@ const notes = {
   zayiflama: 'Zayıflama: karın ve bacak bölgeleri birlikte çalışır.',
   incelme: 'İncelme: karın ve bel çevresi öne çıkar.',
   sikilasma: 'Sıkılaşma: göğüs, kol ve bacak kasları çalışır.',
-  kas: 'Kas gelişimi: göğüs, sırt, kol, karın ve bacaklar birlikte çalışır.',
+  kas: 'Kas geliştirme: göğüs, sırt, kol, karın ve bacaklar birlikte çalışır.',
   agri: 'Bel ve boyun ağrıları: omuz ve bel bölgesi desteklenir.'
 };
 // every note also sits invisibly in the same spot, so the card always keeps the height of the longest one

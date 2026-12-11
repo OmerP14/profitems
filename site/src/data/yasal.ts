@@ -8,6 +8,13 @@ export const yasal = {
   veriSorumlusu: '',
   // KVKK başvuruları için e-posta adresi. Boşsa yalnızca posta adresi gösterilir.
   eposta: '',
+  // Siteyi barındıran firma (vercel.json: site Vercel'de yayında)
+  hosting: 'Vercel Inc.',
+  // Randevu SMS'lerini gönderen firmanın adı. Boşsa yalnızca "SMS gönderim hizmeti sağlayıcısı" yazılır.
+  smsSaglayici: '',
+  // Sağlık bilgisi için açık rızanın nasıl alındığı, KVKK sayfasında olduğu gibi görünecek tam cümle(ler).
+  // Örnek biçim: "İlk seanstan önce ... ile açık rızanı alırız." Boşsa bu paragraf görünmez.
+  saglikRiza: '',
   // Metinlerin son güncellendiği tarih
-  guncelleme: '1 Aralık 2026',
+  guncelleme: '11 Aralık 2026',
 };

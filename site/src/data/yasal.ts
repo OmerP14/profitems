@@ -7,7 +7,7 @@ export const yasal = {
   // İşletmenin vergi levhasındaki tam adı/unvanı (şahıs işletmesiyse sahibinin adı soyadı). Boşsa "Profit EMS" yazılır.
   veriSorumlusu: '',
   // KVKK başvuruları için e-posta adresi. Boşsa yalnızca posta adresi gösterilir.
-  eposta: '',
+  eposta: 'malibademci528@gmail.com',
   // Siteyi barındıran firma (vercel.json: site Vercel'de yayında)
   hosting: 'Vercel Inc.',
   // Randevu SMS'lerini gönderen firmanın adı. Boşsa yalnızca "SMS gönderim hizmeti sağlayıcısı" yazılır.

@@ -34,8 +34,7 @@ const hedefler = seritSirasi.map(id => hizmetler.find(h => h.id === id)!); // YÃ
 <div class="stage">
 <video class="stage__video" muted playsinline preload="none" aria-hidden="true"
   data-src-wide="/video/hero-aslan-yatay.mp4" data-src-narrow="/video/hero-aslan.mp4"
-  data-poster-wide="/video/hero-aslan-yatay.webp" data-poster-narrow="/video/hero-aslan.webp"
-  data-sound-wide="/video/hero-aslan-yatay-ses.m4a" data-sound-narrow="/video/hero-aslan-ses.m4a"></video>
+  data-poster-wide="/video/hero-aslan-yatay.webp" data-poster-narrow="/video/hero-aslan.webp"></video>
 
 <Nav tema="koyu" />
 
@@ -400,26 +399,15 @@ document.querySelectorAll('[data-serit]').forEach(grup => {
   // The calm lion is the still poster; the first scroll down at the top of the page makes it roar (about 4 s,
   // slogan out of its way), then the page glides on to the next section.
   const stage = document.querySelector('.stage');
-  const sound = new Audio();
   let played = false;
   let loaded = false;
   const load = () => {
     if (loaded) return; loaded = true;
     v.preload = 'auto'; v.src = narrow ? v.dataset.srcNarrow : v.dataset.srcWide; v.load();
-    sound.preload = 'auto'; sound.src = narrow ? v.dataset.soundNarrow : v.dataset.soundWide; sound.load();
   };
   // the clip loads once the page has drawn (so the opening stays light), or at once if the visitor reaches for it first
   if (document.readyState === 'complete') setTimeout(load, 300); else addEventListener('load', () => setTimeout(load, 300), { once: true });
   for (const t of ['touchstart', 'pointerdown', 'wheel', 'keydown']) addEventListener(t, load, { once: true, passive: true });
-
-  // browsers only let a page make sound after a tap or click: the first one quietly unlocks the roar for later
-  const unlock = () => {
-    if (played) return; // the roar is already under way: its own retry below plays the sound
-    load(); sound.muted = true;
-    sound.play().then(() => { sound.pause(); sound.currentTime = 0; sound.muted = false; }, () => { sound.muted = false; });
-  };
-  addEventListener('touchend', unlock, { once: true, passive: true });
-  addEventListener('click', unlock, { once: true, passive: true });
 
   const opts = { passive: false };
   const hold = e => e.preventDefault();
@@ -456,7 +444,6 @@ document.querySelectorAll('[data-serit]').forEach(grup => {
       if (ended) return; ended = true; clearTimeout(limit);
       removeEventListener('wheel', hold, opts); removeEventListener('touchmove', hold, opts);
       removeEventListener('pointerdown', skip); removeEventListener('keydown', skip); removeEventListener('touchend', retry);
-      sound.pause();
       scrollTo({ top: stage.offsetHeight, behavior: 'smooth' });
       setTimeout(() => stage.classList.remove('is-roaring'), 1200); // slogan back once it's off screen
     };
@@ -467,14 +454,10 @@ document.querySelectorAll('[data-serit]').forEach(grup => {
       v.play().then(() => {
         if (started || ended) return; started = true;
         clearTimeout(limit); limit = setTimeout(finish, v.duration * 1000 + 700); // never hold the page past the clip
-        sound.currentTime = 0; sound.play().catch(() => {}); // silent if the browser hasn't allowed sound yet
       }, () => {}); // refused (e.g. iPhone low power mode): retried when the finger lifts, below
     };
-    // lifting the finger counts as a tap: try again what the browser refused, the clip or its sound
-    const retry = () => {
-      if (!started) begin();
-      else if (sound.paused && !v.ended) { sound.currentTime = v.currentTime; sound.play().catch(() => {}); }
-    };
+    // lifting the finger counts as a tap: try again if the browser refused the clip
+    const retry = () => { if (!started) begin(); };
     v.addEventListener('ended', finish, { once: true });
     if (v.readyState >= 3) begin(); else v.addEventListener('canplay', begin, { once: true });
     setTimeout(() => { addEventListener('pointerdown', skip); addEventListener('keydown', skip); addEventListener('touchend', retry); }); // not the gesture that started it

@@ -1,15 +1,25 @@
-/* First screen: dark stage with a looping training clip */
+/* First screen: the hooded lion, still until the first scroll makes it roar */
 .stage { position: relative; isolation: isolate; background: var(--ink); color: #fff; overflow: hidden; }
 .stage__video {
   position: absolute; inset: 0 0 auto 0; z-index: -2;
-  width: 100%; height: 100svh; object-fit: cover;
-  transform: scale(1.04); animation: drift 24s ease-in-out infinite alternate;
+  width: 100%; height: 100svh; object-fit: cover; /* holds still, so the lion and its lettering stay whole */
+  object-position: 75% 50%; /* on screens narrower than 16:9 the crop comes off the left (behind the slogan), not off the lettering */
 }
+/* shade only where it's needed, the lion's face stays clear: under the menu (always, so the links read on the orange) */
+.stage::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 100svh; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .72), rgba(0, 0, 0, .35) 9%, rgba(0, 0, 0, 0) 17%);
+}
+/* ...and behind the slogan on the left (this one steps aside while the lion roars) */
 .stage::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: rgba(0, 0, 0, .6);
+  background: linear-gradient(to right, rgba(0, 0, 0, .78), rgba(0, 0, 0, .45) 24%, rgba(0, 0, 0, 0) 40%);
+  transition: opacity .5s;
 }
-@keyframes drift { to { transform: scale(1.12) translateX(-1.5%); } }
+/* while the lion roars (first scroll), the slogan and its shade step aside so the whole face shows */
+.hero__main { transition: opacity .4s, transform .4s; }
+.stage.is-roaring .hero__main { opacity: 0; transform: translateY(24px); }
+.stage.is-roaring::after { opacity: .25; }
 
 /* Hero: full-bleed clip, headline bottom-left, certificate top-left */
 /* the band is part of the first screen's flow: headline + current, a clear gap, then the band, so the two can never overlap */
@@ -346,6 +356,20 @@
   .hero__cert .cert { grid-template-columns: 56px 1fr; }
   .hero__cert .cert img { width: 56px; }
   .hero__cert .cert p { font-size: .9375rem; }
+
+  /* phones: the 9:16 lion clip fills the screen (the lion itself sits in its top half, above the slogan) */
+  .stage__video { object-position: 50% 0; }
+  /* light shade under the menu, clear over the lion, then dark behind the slogan so white and red both read on the orange */
+  .stage::after { background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, .78) 56%, rgba(0, 0, 0, .9)); }
+}
+@media (max-width: 860px) and (min-aspect-ratio: 1/1) {
+  /* landscape phone: the clip takes the right half, framed on the lion, its left edge fading into the black behind the slogan */
+  .stage__video {
+    inset: 0 0 auto auto; width: 52vw; object-position: 50% 6%; /* the right half, framed on the lion */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 22%);
+            mask-image: linear-gradient(to right, transparent, #000 22%);
+  }
+  .stage::after { background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, .6)); }
 }
 
 

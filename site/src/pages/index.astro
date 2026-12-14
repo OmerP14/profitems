@@ -32,9 +32,9 @@ const hedefler = seritSirasi.map(id => hizmetler.find(h => h.id === id)!); // YÃ
 <Base yol="/">
 
 <div class="stage">
-<video class="stage__video" muted loop playsinline preload="none" aria-hidden="true"
-  data-src-wide="/video/hero-yatay.mp4" data-src-narrow="/video/hero-dikey.mp4"
-  data-poster-wide="/video/hero-yatay.webp" data-poster-narrow="/video/hero-dikey.webp"></video>
+<video class="stage__video" muted playsinline preload="none" aria-hidden="true"
+  data-src-wide="/video/hero-aslan-yatay.mp4" data-src-narrow="/video/hero-aslan.mp4"
+  data-poster-wide="/video/hero-aslan-yatay.webp" data-poster-narrow="/video/hero-aslan.webp"></video>
 
 <Nav tema="koyu" />
 
@@ -387,7 +387,7 @@ document.querySelectorAll('[data-serit]').forEach(grup => {
   });
 })();
 
-// background clip: phones get the light portrait cut; skipped for reduced motion / data saver
+// the lion: phones get the portrait cut, wider screens the landscape one
 // (the poster is chosen here, not in the markup, so a phone never downloads the wide one too)
 (() => {
   const v = document.querySelector('.stage__video');
@@ -395,8 +395,52 @@ document.querySelectorAll('[data-serit]').forEach(grup => {
   v.poster = narrow ? v.dataset.posterNarrow : v.dataset.posterWide;
   const saver = navigator.connection && navigator.connection.saveData;
   if (saver) return;
-  v.src = narrow ? v.dataset.srcNarrow : v.dataset.srcWide;
-  v.play().catch(() => {});
+
+  // the calm lion is the still poster; the first scroll down makes it roar (about 4 s, slogan out of its way),
+  // then the page glides on to the next section. The clip loads only after the page has, so the opening stays light;
+  // if it isn't ready yet, or motion is reduced, the scroll just goes on as normal.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const stage = document.querySelector('.stage');
+  v.loop = false;
+  const load = () => setTimeout(() => { v.preload = 'auto'; v.src = narrow ? v.dataset.srcNarrow : v.dataset.srcWide; v.load(); }, 400);
+  if (document.readyState === 'complete') load(); else addEventListener('load', load, { once: true });
+
+  const hold = e => e.preventDefault();
+  const opts = { passive: false };
+  let startY = 0;
+  const onStart = e => { startY = e.touches[0].clientY; };
+  const off = () => {
+    removeEventListener('wheel', go, opts); removeEventListener('touchstart', onStart);
+    removeEventListener('touchmove', go, opts); removeEventListener('keydown', go);
+  };
+  function go(e) {
+    if (e.type === 'wheel' && e.deltaY <= 0) return;
+    if (e.type === 'touchmove' && e.touches[0].clientY >= startY) return;
+    if (e.type === 'keydown' && (!['ArrowDown', 'PageDown', ' '].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey
+      || e.target.closest('a, button, input, textarea, select, summary, [contenteditable], [tabindex]'))) return; // a key meant for a control stays its own
+    if (document.documentElement.classList.contains('menu-acik')) return; // the open menu scrolls on its own
+    off();
+    if (scrollY > 40 || v.readyState < 3) return; // already down the page, or the clip isn't here yet
+    e.preventDefault();
+    addEventListener('wheel', hold, opts); addEventListener('touchmove', hold, opts);
+    stage.classList.add('is-roaring');
+    let ended = false;
+    // a tap, click or key press cuts the roar short and goes straight on
+    const skip = () => { v.pause(); finish(); };
+    const finish = () => {
+      if (ended) return; ended = true;
+      removeEventListener('wheel', hold, opts); removeEventListener('touchmove', hold, opts);
+      removeEventListener('pointerdown', skip); removeEventListener('keydown', skip);
+      scrollTo({ top: stage.offsetHeight, behavior: 'smooth' });
+      setTimeout(() => stage.classList.remove('is-roaring'), 1200); // slogan back once it's off screen
+    };
+    v.addEventListener('ended', finish, { once: true });
+    setTimeout(() => { addEventListener('pointerdown', skip); addEventListener('keydown', skip); }); // not the key that started it
+    setTimeout(finish, (v.duration || 4) * 1000 + 700); // never hold the page past the clip's own length
+    v.play().catch(finish);
+  }
+  addEventListener('wheel', go, opts); addEventListener('touchstart', onStart, { passive: true });
+  addEventListener('touchmove', go, opts); addEventListener('keydown', go);
 })();
 
 // entrance runs through Motion (module below); CSS fallback if it fails to load

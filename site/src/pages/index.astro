@@ -34,7 +34,8 @@ const hedefler = seritSirasi.map(id => hizmetler.find(h => h.id === id)!); // YÃ
 <div class="stage">
 <video class="stage__video" muted playsinline preload="none" aria-hidden="true"
   data-src-wide="/video/hero-aslan-yatay.mp4" data-src-narrow="/video/hero-aslan.mp4"
-  data-poster-wide="/video/hero-aslan-yatay.webp" data-poster-narrow="/video/hero-aslan.webp"></video>
+  data-poster-wide="/video/hero-aslan-yatay.webp" data-poster-narrow="/video/hero-aslan.webp"
+  data-sound-wide="/video/hero-aslan-yatay-ses.m4a" data-sound-narrow="/video/hero-aslan-ses.m4a"></video>
 
 <Nav tema="koyu" />
 
@@ -394,53 +395,90 @@ document.querySelectorAll('[data-serit]').forEach(grup => {
   const narrow = matchMedia('(max-width: 860px)').matches;
   v.poster = narrow ? v.dataset.posterNarrow : v.dataset.posterWide;
   const saver = navigator.connection && navigator.connection.saveData;
-  if (saver) return;
+  if (saver || matchMedia('(prefers-reduced-motion: reduce)').matches) return; // the calm lion stays a still
 
-  // the calm lion is the still poster; the first scroll down makes it roar (about 4 s, slogan out of its way),
-  // then the page glides on to the next section. The clip loads only after the page has, so the opening stays light;
-  // if it isn't ready yet, or motion is reduced, the scroll just goes on as normal.
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // The calm lion is the still poster; the first scroll down at the top of the page makes it roar (about 4 s,
+  // slogan out of its way), then the page glides on to the next section.
   const stage = document.querySelector('.stage');
-  v.loop = false;
-  const load = () => setTimeout(() => { v.preload = 'auto'; v.src = narrow ? v.dataset.srcNarrow : v.dataset.srcWide; v.load(); }, 400);
-  if (document.readyState === 'complete') load(); else addEventListener('load', load, { once: true });
-
-  const hold = e => e.preventDefault();
-  const opts = { passive: false };
-  let startY = 0;
-  const onStart = e => { startY = e.touches[0].clientY; };
-  const off = () => {
-    removeEventListener('wheel', go, opts); removeEventListener('touchstart', onStart);
-    removeEventListener('touchmove', go, opts); removeEventListener('keydown', go);
+  const sound = new Audio();
+  let played = false;
+  let loaded = false;
+  const load = () => {
+    if (loaded) return; loaded = true;
+    v.preload = 'auto'; v.src = narrow ? v.dataset.srcNarrow : v.dataset.srcWide; v.load();
+    sound.preload = 'auto'; sound.src = narrow ? v.dataset.soundNarrow : v.dataset.soundWide; sound.load();
   };
+  // the clip loads once the page has drawn (so the opening stays light), or at once if the visitor reaches for it first
+  if (document.readyState === 'complete') setTimeout(load, 300); else addEventListener('load', () => setTimeout(load, 300), { once: true });
+  for (const t of ['touchstart', 'pointerdown', 'wheel', 'keydown']) addEventListener(t, load, { once: true, passive: true });
+
+  // browsers only let a page make sound after a tap or click: the first one quietly unlocks the roar for later
+  const unlock = () => {
+    if (played) return; // the roar is already under way: its own retry below plays the sound
+    load(); sound.muted = true;
+    sound.play().then(() => { sound.pause(); sound.currentTime = 0; sound.muted = false; }, () => { sound.muted = false; });
+  };
+  addEventListener('touchend', unlock, { once: true, passive: true });
+  addEventListener('click', unlock, { once: true, passive: true });
+
+  const opts = { passive: false };
+  const hold = e => e.preventDefault();
+  let startY = 0, armed = false;
+  const onStart = e => { startY = e.touches[0].clientY; };
+  // listen only while the page is at the top and the lion hasn't roared yet, so a reload lower down
+  // (the browser puts you back where you were) doesn't use the roar up: it waits until you're back at the top
+  const arm = on => {
+    if (on === armed) return; armed = on;
+    const f = (on ? addEventListener : removeEventListener).bind(window);
+    f('wheel', go, opts); f('touchstart', onStart, { passive: true }); f('touchmove', go, opts); f('keydown', go);
+  };
+  const check = () => arm(!played && scrollY <= 40);
+  addEventListener('scroll', check, { passive: true });
+  check();
+
   function go(e) {
     if (e.type === 'wheel' && e.deltaY <= 0) return;
     if (e.type === 'touchmove' && e.touches[0].clientY >= startY) return;
     if (e.type === 'keydown' && (!['ArrowDown', 'PageDown', ' '].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey
       || e.target.closest('a, button, input, textarea, select, summary, [contenteditable], [tabindex]'))) return; // a key meant for a control stays its own
-    if (document.documentElement.classList.contains('menu-acik')) return; // the open menu scrolls on its own
-    off();
-    if (scrollY > 40 || v.readyState < 3) return; // already down the page, or the clip isn't here yet
+    if (document.documentElement.classList.contains('menu-acik') || scrollY > 40) return; // the open menu scrolls on its own
+    played = true; arm(false); load();
     e.preventDefault();
+    roar();
+  }
+
+  function roar() {
     addEventListener('wheel', hold, opts); addEventListener('touchmove', hold, opts);
     stage.classList.add('is-roaring');
-    let ended = false;
-    // a tap, click or key press cuts the roar short and goes straight on
-    const skip = () => { v.pause(); finish(); };
+    let ended = false, started = false;
+    let limit = setTimeout(() => finish(), 2500); // clip not here or not allowed to play by then: go on without it
     const finish = () => {
-      if (ended) return; ended = true;
+      if (ended) return; ended = true; clearTimeout(limit);
       removeEventListener('wheel', hold, opts); removeEventListener('touchmove', hold, opts);
-      removeEventListener('pointerdown', skip); removeEventListener('keydown', skip);
+      removeEventListener('pointerdown', skip); removeEventListener('keydown', skip); removeEventListener('touchend', retry);
+      sound.pause();
       scrollTo({ top: stage.offsetHeight, behavior: 'smooth' });
       setTimeout(() => stage.classList.remove('is-roaring'), 1200); // slogan back once it's off screen
     };
+    // a tap, click or key press cuts the roar short and goes straight on
+    const skip = () => { v.pause(); finish(); };
+    const begin = () => {
+      if (started || ended) return;
+      v.play().then(() => {
+        if (started || ended) return; started = true;
+        clearTimeout(limit); limit = setTimeout(finish, v.duration * 1000 + 700); // never hold the page past the clip
+        sound.currentTime = 0; sound.play().catch(() => {}); // silent if the browser hasn't allowed sound yet
+      }, () => {}); // refused (e.g. iPhone low power mode): retried when the finger lifts, below
+    };
+    // lifting the finger counts as a tap: try again what the browser refused, the clip or its sound
+    const retry = () => {
+      if (!started) begin();
+      else if (sound.paused && !v.ended) { sound.currentTime = v.currentTime; sound.play().catch(() => {}); }
+    };
     v.addEventListener('ended', finish, { once: true });
-    setTimeout(() => { addEventListener('pointerdown', skip); addEventListener('keydown', skip); }); // not the key that started it
-    setTimeout(finish, (v.duration || 4) * 1000 + 700); // never hold the page past the clip's own length
-    v.play().catch(finish);
+    if (v.readyState >= 3) begin(); else v.addEventListener('canplay', begin, { once: true });
+    setTimeout(() => { addEventListener('pointerdown', skip); addEventListener('keydown', skip); addEventListener('touchend', retry); }); // not the gesture that started it
   }
-  addEventListener('wheel', go, opts); addEventListener('touchstart', onStart, { passive: true });
-  addEventListener('touchmove', go, opts); addEventListener('keydown', go);
 })();
 
 // entrance runs through Motion (module below); CSS fallback if it fails to load

@@ -2,13 +2,14 @@
 // Cookie choice box. Shown until the visitor decides; "Reddet" is as large and as easy as "Kabul et".
 // The choice is kept in localStorage ("cerez-onayi"), never sent anywhere. Any element with
 // data-cerez-ac (footer link, cookie policy page) opens the box again so consent can be withdrawn.
-// The pixel itself is loaded by window.pixelYukle, defined in layouts/Base.astro.
+// The pixel and Google Tag Manager are loaded by window.pixelYukle / window.gtmYukle, defined in layouts/Base.astro.
+// "cerez-surumu" = "2" marks a choice made after Google was added; an older "evet" is asked again.
 ---
 <div class="cerez" id="cerez" role="dialog" aria-labelledby="cerez-baslik" aria-describedby="cerez-metin" hidden>
   <p class="cerez__baslik" id="cerez-baslik">Çerez tercihin</p>
   <p class="cerez__metin" id="cerez-metin">
-    Instagram ve Facebook reklamlarımızın işe yarayıp yaramadığını ölçmek için Meta Pixel kullanmak istiyoruz.
-    İzin verirsen Meta tarayıcına bir çerez kaydeder ve ziyaretinle ilgili teknik bilgileri yurt dışındaki sunucularında işler.
+    Reklamlarımızın işe yarayıp yaramadığını ve sitenin nasıl kullanıldığını ölçmek için Meta Pixel ile Google Tag Manager üzerinden çalışan Google ölçüm araçlarını (Google Analytics gibi) kullanmak istiyoruz.
+    İzin verirsen Meta ve Google tarayıcına çerez kaydeder ve ziyaretinle ilgili teknik bilgileri yurt dışındaki sunucularında işler.
     İzin vermezsen site aynen çalışır. <a href="/cerez-politikasi">Ayrıntılar</a>
   </p>
   <div class="cerez__dugmeler">
@@ -22,9 +23,11 @@
   var kutu = document.getElementById('cerez');
   if (!kutu) return;
   var oku = function () { try { return localStorage.getItem('cerez-onayi'); } catch (e) { return null; } };
-  var yaz = function (v) { try { localStorage.setItem('cerez-onayi', v); } catch (e) {} };
+  var surum = function () { try { return localStorage.getItem('cerez-surumu'); } catch (e) { return null; } };
+  var yaz = function (v) { try { localStorage.setItem('cerez-onayi', v); localStorage.setItem('cerez-surumu', '2'); } catch (e) {} };
   var ac = function () { kutu.hidden = false; };
-  if (oku() !== 'evet' && oku() !== 'hayir') ac();
+  // undecided, or accepted before Google Tag Manager was added: ask (again)
+  if ((oku() !== 'evet' && oku() !== 'hayir') || (oku() === 'evet' && surum() !== '2')) ac();
 
   kutu.addEventListener('click', function (e) {
     var b = e.target.closest('[data-cerez]');
@@ -34,10 +37,13 @@
     kutu.hidden = true;
     if (secim === 'evet') {
       if (window.pixelYukle) window.pixelYukle();
+      if (window.gtmYukle) window.gtmYukle();
     } else if (onceki === 'evet') {
-      // consent withdrawn: delete Meta's cookies and reload, so the pixel already running on this page stops
+      // consent withdrawn: delete Meta's and Google's cookies and reload, so the pixel and GTM already running on this page stop
       var alan = location.hostname.replace(/^www\./, '');
-      ['_fbp', '_fbc'].forEach(function (ad) {
+      var google = document.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); })
+        .filter(function (ad) { return /^(_ga|_gid|_gat|_gcl_)/.test(ad); });
+      ['_fbp', '_fbc'].concat(google).forEach(function (ad) {
         document.cookie = ad + '=; Max-Age=0; path=/; domain=.' + alan;
         document.cookie = ad + '=; Max-Age=0; path=/';
       });

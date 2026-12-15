@@ -130,6 +130,33 @@ const izVerisi = Astro.site && yol !== '/' && tur !== 'article' && !gizli ? {
   if (onay === 'evet') window.pixelYukle();
 })();
 </script>
+<!-- Google Tag Manager (GTM-56H2SDQ8): official container snippet, but run only after consent, like the pixel above.
+     Consent covering Google is stored as "cerez-surumu" = "2" next to "cerez-onayi" = "evet": visitors who accepted
+     before Google was added are asked again (the cookie policy promises this) and GTM stays off until they accept.
+     Consent Mode v2 starts every storage type as denied; it is set to granted just before the container loads.
+     window.gtmYukle runs the container once per page however many times it is called.
+     No <noscript> iframe: without JavaScript consent cannot be asked, so nothing is sent. -->
+<script is:inline>
+(function () {
+  var GTM_ID = 'GTM-56H2SDQ8';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  gtag('consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  window.gtmYukle = function () {
+    if (window.gtmYuklendi || (window.google_tag_manager && window.google_tag_manager[GTM_ID])) return;
+    window.gtmYuklendi = true;
+    gtag('consent', 'update', { ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer',GTM_ID);
+  };
+  var onay = null, surum = null;
+  try { onay = localStorage.getItem('cerez-onayi'); surum = localStorage.getItem('cerez-surumu'); } catch (e) {}
+  if (onay === 'evet' && surum === '2') window.gtmYukle();
+})();
+</script>
 </head>
 <body>
 <slot />

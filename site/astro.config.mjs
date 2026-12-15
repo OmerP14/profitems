@@ -35,22 +35,24 @@ export default defineConfig({
   markdown: { syntaxHighlight: false },
   // Content Security Policy: every page lists the exact scripts and styles it may run (by hash); anything injected is refused.
   // Meta Pixel: its script comes from connect.facebook.net and reports to www.facebook.com.
+  // Google Tag Manager (only after consent): gtm.js and gtag.js come from *.googletagmanager.com, GA4 reports to
+  // *.google-analytics.com / *.analytics.google.com (Google's CSP guide for GTM + GA4).
   // The 3D figure needs WebAssembly and blob images (mesh decoder, textures); the contact map is the only outside frame.
   security: {
     csp: {
       directives: [
         "default-src 'self'",
-        "img-src 'self' data: blob: https://www.facebook.com",
+        "img-src 'self' data: blob: https://www.facebook.com https://*.google-analytics.com https://*.googletagmanager.com",
         "media-src 'self'",
         "font-src 'self'",
-        "connect-src 'self' blob: data: https://www.facebook.com https://connect.facebook.net",
+        "connect-src 'self' blob: data: https://www.facebook.com https://connect.facebook.net https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
         "worker-src 'self' blob:",
         'frame-src https://www.google.com',
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
       ],
-      scriptDirective: { resources: ["'self'", "'wasm-unsafe-eval'", 'https://connect.facebook.net'] },
+      scriptDirective: { resources: ["'self'", "'wasm-unsafe-eval'", 'https://connect.facebook.net', 'https://*.googletagmanager.com'] },
       // small style="" attributes (photo focal points, bar widths) are allowed; <style> blocks stay hash-checked
       // (each kind listed separately: a style-src-elem/-attr line replaces style-src for its scope, browsers do not fall back)
       styleDirective: { resources: [{ resource: "'self'", kind: 'element' }, { resource: "'unsafe-inline'", kind: 'attribute' }] },

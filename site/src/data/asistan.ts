@@ -88,7 +88,7 @@ export const konular: Konu[] = [
   },
   {
     id: 'engel',
-    anahtar: ['kimler', 'yapamaz', 'yapmamali', 'hamile', 'gebe', 'kalp', 'pil', 'epilepsi', 'sara', 'ameliyat', 'kanser', 'tromboz', 'damar', 'ates', 'hastalik', 'saglik sorun', 'ilac', 'tansiyon', 'seker', 'diyabet', 'emzir'],
+    anahtar: ['kimler', 'herkes', 'yapamaz', 'yapmamali', 'hamile', 'gebe', 'kalp', 'pil', 'epilepsi', 'sara', 'ameliyat', 'kanser', 'tromboz', 'damar', 'ates', 'hastalik', 'saglik sorun', 'ilac', 'tansiyon', 'seker', 'diyabet', 'emzir'],
     cevap: `${kimlerYapabilir} <a href="/ems-nedir#kimler">EMS herkese uygun mu?</a>`,
     oneriler: ['Randevu almak istiyorum', 'EMS acıtır mı?'],
   },

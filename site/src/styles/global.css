@@ -163,7 +163,8 @@ img, svg { display: block; max-width: 100%; }
 .footer { background: var(--ink); color: #fff; padding: 96px var(--margin) 32px; }
 .footer__grid { display: grid; grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr)); gap: 32px var(--margin); }
 .footer__logo img { width: min(360px, 70%); height: auto; }
-.footer h2 { margin: 0 0 12px; font-size: var(--step-small); font-weight: 600; color: var(--on-dark-muted); }
+/* column labels: plain text, not headings (they repeated "Adres", "Saatler", "İletişim" as h2 on every page) */
+.footer .footer__baslik { margin: 0 0 12px; font-size: var(--step-small); font-weight: 600; line-height: 1.5; color: var(--on-dark-muted); }
 .footer p, .footer address { margin: 0; font-style: normal; line-height: 1.55; }
 .footer a { text-decoration: none; }
 .footer a:hover { color: var(--accent); }
@@ -274,3 +275,15 @@ img, svg { display: block; max-width: 100%; }
   .footer__logo { grid-column: 1 / -1; }
 }
 
+/* First-screen entrance of the inner pages, in plain CSS like the home page's: it starts with the first paint
+   instead of waiting for the Motion script, so the headline and the text under it are never left invisible
+   while the script downloads (that wait was what pushed the mobile LCP to 4+ s). Same curve, distances and delays
+   as the Motion version it replaces: the headline's lines rise from their mask 0.09 s apart, then the [data-ilk]
+   blocks fade up, each at its own --gecikme. */
+@keyframes ilk-baslik { from { transform: translateY(105%); } }
+@keyframes ilk-belir { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.ilk-baslik .line > span { animation: ilk-baslik .9s cubic-bezier(.22, 1, .36, 1) both; }
+.ilk-baslik .line + .line > span { animation-delay: .09s; }
+.ilk-baslik .line + .line + .line > span { animation-delay: .18s; }
+[data-ilk] { animation: ilk-belir .7s cubic-bezier(.22, 1, .36, 1) var(--gecikme, .15s) backwards; }
+@media (prefers-reduced-motion: reduce) { .ilk-baslik .line > span, [data-ilk] { animation: none; } }

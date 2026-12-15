@@ -37,17 +37,17 @@ const sssVerisi = {
 <main>
   <!-- first screen: the name of the thing at poster size, the impulse train running underneath -->
   <section class="e-hero" aria-labelledby="ems-baslik">
-    <h1 class="e-hero__title" id="ems-baslik">
+    <h1 class="e-hero__title ilk-baslik" id="ems-baslik">
       <span class="line"><span>EMS</span></span>{" "}
       <span class="line"><span>nedir?</span></span>
     </h1>
     <div class="e-hero__side">
-      <p class="e-hero__lead" data-rise>Elektriksel kas uyarımı. Kıyafetteki pedler kaslarına hafif bir uyarı gönderir, sen basit hareketler yaparken kasların daha yoğun çalışır.</p>
+      <p class="e-hero__lead" data-ilk>Elektriksel kas uyarımı. Kıyafetteki pedler kaslarına hafif bir uyarı gönderir, sen basit hareketler yaparken kasların daha yoğun çalışır.</p>
       <nav aria-label="Bu sayfada">
         <ul class="e-hero__list">
-          <li data-rise><a href="#uyari">Uyarı nereden gelir?</a></li>
-          <li data-rise><a href="#seans">Bir seans nasıl geçer?</a></li>
-          <li data-rise><a href="#sorular">Sık sorulan sorular</a></li>
+          <li data-ilk style="--gecikme:.23s"><a href="#uyari">Uyarı nereden gelir?</a></li>
+          <li data-ilk style="--gecikme:.31s"><a href="#seans">Bir seans nasıl geçer?</a></li>
+          <li data-ilk style="--gecikme:.39s"><a href="#sorular">Sık sorulan sorular</a></li>
         </ul>
       </nav>
     </div>
@@ -285,10 +285,9 @@ const sssVerisi = {
   .q p { margin: 0; padding: 0 24px 24px; max-width: 60ch; }
 
   /* ---------- entrances (only when script runs) ---------- */
-  :global(.js) .e-hero__title .line > span { transform: translateY(105%); }
   :global(.js) .pulse polygon { transform: scaleY(0); }
   :global(.js) [data-rise] { opacity: 0; transform: translateY(22px); }
-  :global(.is-in) .e-hero__title .line > span, :global(.is-in) [data-rise], :global(.is-in) .pulse polygon { opacity: 1; transform: none; transition: transform .8s var(--ease-out), opacity .8s; }
+  :global(.is-in) [data-rise], :global(.is-in) .pulse polygon { opacity: 1; transform: none; transition: transform .8s var(--ease-out), opacity .8s; }
 
   @media (max-width: 860px) {
     .e-hero { grid-template-columns: 1fr; min-height: 0; align-items: start; padding: 6vh var(--margin) 150px; }
@@ -325,10 +324,9 @@ import { animate, stagger, inView } from 'motion';
 window.__motion = true;
 {
   const ease = [0.22, 1, 0.36, 1] as const;
-  // one orchestrated entrance: the headline rises, then the impulse train switches on from left to right
-  animate('.e-hero__title .line > span', { y: ['105%', '0%'] }, { type: 'spring', stiffness: 140, damping: 20, delay: stagger(0.09) });
+  // the headline and the text beside it come in with plain CSS (global.css, .ilk-baslik / [data-ilk]); here the impulse train switches on
   animate('.pulse polygon', { scaleY: [0, 1] }, { duration: 0.5, ease, delay: stagger(0.012, { startDelay: 0.35 }) });
-  document.querySelectorAll('.e-hero, .sig, .hist, .ses, .faq, .e-cta').forEach(block => {
+  document.querySelectorAll('.sig, .hist, .ses, .faq, .e-cta').forEach(block => {
     inView(block, () => {
       animate(block.querySelectorAll('[data-rise]'), { opacity: [0, 1], y: [22, 0] }, { duration: 0.7, ease, delay: stagger(0.08, { startDelay: 0.15 }) });
     }, { amount: 0.1 });
@@ -342,10 +340,14 @@ setTimeout(() => { if (!window.__motion) document.body.classList.add('is-in'); }
 (() => {
   const v = document.querySelector('.ses__video');
   const narrow = matchMedia('(max-width: 860px)').matches;
-  // the poster is chosen here, not in the markup, so a phone never downloads the wide one too
-  v.poster = narrow ? v.dataset.posterNarrow : v.dataset.posterWide;
+  // the poster is chosen here, not in the markup, so a phone never downloads the wide one too;
+  // it is set once the section is within about a screen, so it is not part of the first screen's download
+  const poster = () => { if (!v.poster) v.poster = narrow ? v.dataset.posterNarrow : v.dataset.posterWide; };
+  if (!('IntersectionObserver' in window)) { poster(); return; }
+  const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { poster(); near.disconnect(); } }, { rootMargin: '800px 0px' });
+  near.observe(v);
   const saver = navigator.connection && navigator.connection.saveData;
-  if (saver || !('IntersectionObserver' in window)) return;
+  if (saver) return;
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) { if (v.src) v.pause(); return; }
     if (!v.src) v.src = narrow ? v.dataset.srcNarrow : v.dataset.src;

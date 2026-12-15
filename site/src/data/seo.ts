@@ -5,12 +5,14 @@ import { ekipYayinda } from './ekip';
 
 export const seo: Record<string, { baslik: string; aciklama: string }> = {
   '/': {
-    baslik: 'Konya EMS Stüdyosu | Profit EMS – Selçuklu',
-    aciklama: "Konya Selçuklu'da EMS stüdyosu. Zayıflama, incelme, sıkılaşma, kas geliştirme, bel ve boyun ağrıları için EMS. Her gün 10:00–22:00.",
+    // what sets the studio apart, all of it shown on the site: the federation certificate (Ekibimiz/İletişim),
+    // sessions run by a coach, about 25 minutes (EMS nedir? SSS), open every day
+    baslik: 'Konya EMS Stüdyosu Selçuklu | Profit EMS – Belgeli Tesis',
+    aciklama: "Selçuklu'da Türkiye Cimnastik Federasyonu belgeli EMS stüdyosu. Hoca eşliğinde yaklaşık 25 dakikalık seanslar, her gün 10:00–22:00. WhatsApp'tan randevu al.",
   },
   '/hizmetler': {
     baslik: 'Konya EMS Hizmetleri: Zayıflama, Sıkılaşma | Profit EMS',
-    aciklama: "Profit EMS'te zayıflama, incelme, sıkılaşma, kas geliştirme ve bel-boyun ağrıları için EMS antrenmanı. Konya Selçuklu, Şefik Can Cd.",
+    aciklama: "Konya Selçuklu'da zayıflama, incelme, sıkılaşma, kas geliştirme ve bel-boyun ağrıları için EMS antrenmanı. Seanslar hoca eşliğinde, yaklaşık 25 dakika.",
   },
   '/ems-nedir': {
     baslik: 'EMS Nedir, Nasıl Çalışır? | Profit EMS Konya Selçuklu',
@@ -18,7 +20,7 @@ export const seo: Record<string, { baslik: string; aciklama: string }> = {
   },
   '/blog': {
     baslik: 'EMS Blog: Antrenman, Seans ve Sağlık | Profit EMS Konya',
-    aciklama: "EMS nedir, nasıl çalışır, ilk seansa nasıl hazırlanılır? Konya Selçuklu'daki Profit EMS'ten EMS antrenmanı üzerine sade ve anlaşılır yazılar.",
+    aciklama: "EMS kaç seansta sonuç verir, zayıflatır mı, bel ağrısında yapılır mı, spor salonundan farkı ne? Konya Selçuklu'daki Profit EMS'ten kaynaklı yazılar.",
   },
   '/ekibimiz': {
     baslik: 'Ekibimiz: EMS Hocalarımız | Profit EMS Konya Selçuklu',
@@ -26,7 +28,7 @@ export const seo: Record<string, { baslik: string; aciklama: string }> = {
   },
   '/iletisim': {
     baslik: 'İletişim ve Konum | Profit EMS Konya Selçuklu',
-    aciklama: "Profit EMS'e WhatsApp, telefon veya Instagram'dan ulaş. Kılınçarslan Mah., Şefik Can Cd. No:9C, Selçuklu/Konya. Her gün 10:00–22:00 açığız.",
+    aciklama: "Profit EMS'e WhatsApp, telefon veya Instagram'dan ulaş. Kılınçarslan Mah., Urfa Sk., Şefik Can Cd. No:9C, Selçuklu/Konya. Her gün 10:00–22:00 açığız.",
   },
   '/404': {
     baslik: 'Sayfa bulunamadı | Profit EMS Konya',

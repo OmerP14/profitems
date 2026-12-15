@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
 import { isletme, whatsappLinki } from '../../data/isletme';
-import { yazilar, okumaSuresi, tarihYaz, type Yazi } from '../../data/blog';
+import { yazilar, okumaSuresi, tarihYaz, kapakGorsel, type Yazi } from '../../data/blog';
 import { ekip } from '../../data/ekip';
 
 export async function getStaticPaths() {
@@ -35,7 +35,7 @@ const yaziVerisi = {
     ? { '@type': 'Person', name: hoca.ad, jobTitle: hoca.unvan, worksFor: { '@type': 'Organization', name: isletme.ad }, ...(ekipSayfasi ? { url: ekipSayfasi } : {}) }
     : { '@type': 'Organization', name: yazarAdi, ...(ekipSayfasi ? { url: ekipSayfasi } : {}) },
   publisher: { '@type': 'Organization', name: isletme.ad, ...(Astro.site ? { logo: { '@type': 'ImageObject', url: new URL('/img/logo-google.png', Astro.site).href } } : {}) },
-  ...(Astro.site ? { image: new URL(d.kapak, Astro.site).href, mainEntityOfPage: new URL(yol, Astro.site).href } : {}),
+  ...(Astro.site ? { image: new URL(d.kapak, Astro.site).href, mainEntityOfPage: new URL(yol, Astro.site).href, isPartOf: { '@id': new URL('/blog#blog', Astro.site).href } } : {}),
 };
 ---
 <Base yol={yol} baslik={`${d.baslik} | Profit EMS Konya`} aciklama={d.aciklama} gorsel={d.kapak} tur="article">
@@ -55,12 +55,12 @@ const yaziVerisi = {
   <article>
     <header class="p-head">
       <a class="back" href="/blog">Tüm yazılar</a>
-      <h1 class="p-title"><span class="line"><span>{d.baslik}</span></span></h1>
-      <p class="meta" data-rise><span class="meta__yazar">Yazan: <a href="/ekibimiz" rel="author">{yazarAdi}</a>{hoca && <>, {hoca.unvan.toLocaleLowerCase('tr')}</>}</span><time datetime={gun}>{tarihYaz(d.tarih)}</time><span>{okumaSuresi(yazi)} dakikalık okuma</span></p>
+      <h1 class="p-title ilk-baslik"><span class="line"><span>{d.baslik}</span></span></h1>
+      <p class="meta" data-ilk style="--gecikme:.25s"><span class="meta__yazar">Yazan: <a href="/ekibimiz" rel="author">{yazarAdi}</a>{hoca && <>, {hoca.unvan.toLocaleLowerCase('tr')}</>}</span><time datetime={gun}>{tarihYaz(d.tarih)}</time><span>{okumaSuresi(yazi)} dakikalık okuma</span></p>
     </header>
 
-    <figure class="p-cover" data-rise>
-      <img src={d.kapak} alt={d.kapakAlt} width="1600" height="1200" decoding="async" fetchpriority="high">
+    <figure class="p-cover" data-ilk style="--gecikme:.33s">
+      <img {...kapakGorsel(d.kapak)} sizes="100vw" alt={d.kapakAlt} width="1600" height="1200" decoding="async" fetchpriority="high">
       {d.kapakKaynak && <figcaption>{d.kapakKaynak}</figcaption>}
     </figure>
 
@@ -83,7 +83,7 @@ const yaziVerisi = {
       <nav class="p-end__more" aria-label="Diğer yazılar">
         <p class="p-end__label">Diğer yazılar</p>
         <ul>
-          {digerleri.map(y => <li><a href={`/blog/${y.id}`}><img src={y.data.kapak} alt={y.data.kapakAlt} width="1440" height="1080" loading="lazy" decoding="async"><span>{y.data.baslik}</span></a></li>)}
+          {digerleri.map(y => <li><a href={`/blog/${y.id}`}><img {...kapakGorsel(y.data.kapak)} sizes="112px" alt={y.data.kapakAlt} width="1440" height="1080" loading="lazy" decoding="async"><span>{y.data.baslik}</span></a></li>)}
         </ul>
       </nav>
     )}
@@ -145,9 +145,8 @@ const yaziVerisi = {
   .p-end__more a:hover { background: #fff; color: var(--ink); }
   .p-end__more img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%); }
 
-  :global(.js) .p-title .line > span { transform: translateY(105%); }
   :global(.js) [data-rise] { opacity: 0; transform: translateY(22px); }
-  :global(.is-in) .p-title .line > span, :global(.is-in) [data-rise] { opacity: 1; transform: none; transition: transform .8s var(--ease-out), opacity .8s; }
+  :global(.is-in) [data-rise] { opacity: 1; transform: none; transition: transform .8s var(--ease-out), opacity .8s; }
 
   @media (max-width: 860px) {
     .p-title { font-size: clamp(2.25rem, 10.5vw, 4.5rem); max-width: none; }
@@ -160,13 +159,9 @@ const yaziVerisi = {
 </style>
 
 <script>
-import { animate, stagger } from 'motion';
+// the headline, the line under it and the cover come in with plain CSS (global.css, .ilk-baslik / [data-ilk]),
+// so the cover (the page's largest picture) shows as soon as it has loaded instead of waiting for this script
 window.__motion = true;
-{
-  const ease = [0.22, 1, 0.36, 1] as const;
-  animate('.p-title .line > span', { y: ['105%', '0%'] }, { type: 'spring', stiffness: 140, damping: 20 });
-  animate('.p-head [data-rise], .p-cover', { opacity: [0, 1], y: [22, 0] }, { duration: 0.7, ease, delay: stagger(0.08, { startDelay: 0.25 }) });
-}
 </script>
 <script is:inline>
 setTimeout(() => { if (!window.__motion) document.body.classList.add('is-in'); }, 1500);

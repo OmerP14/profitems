@@ -7,7 +7,7 @@ import { isletme, whatsappLinki, tamAdres, yolTarifiLinki } from '../data/isletm
 import { hizmetler, calismaBolgeleri as bolgeler } from '../data/hizmetler';
 import { ekip, ekipYayinda, hocaSayisiYazi } from '../data/ekip';
 import { galeri, mekanYayinda } from '../data/mekan';
-import { yazilar, tarihYaz } from '../data/blog';
+import { yazilar, tarihYaz, kapakGorsel } from '../data/blog';
 import '../styles/home.css';
 const { whatsapp } = isletme;
 const { acilis, kapanis } = isletme.saatler;
@@ -30,6 +30,12 @@ const serit = [...seritSirasi.map(id => kisaAd(hizmetler.find(h => h.id === id)!
 const hedefler = seritSirasi.map(id => hizmetler.find(h => h.id === id)!); // Yüksek efor bölümü: sıkılaşma incelmeden önce
 ---
 <Base yol="/">
+<!-- the calm lion (the video's poster) is the first screen's largest picture: fetched from the head, before the page
+     has finished downloading, with the same phone/wide split the script below uses, so only one of the two is loaded -->
+<Fragment slot="head">
+<link rel="preload" as="image" href="/video/hero-aslan.webp" media="(max-width: 860px)" fetchpriority="high">
+<link rel="preload" as="image" href="/video/hero-aslan-yatay.webp" media="(min-width: 861px)" fetchpriority="high">
+</Fragment>
 
 <div class="stage">
 <video class="stage__video" muted playsinline preload="none" aria-hidden="true"
@@ -175,8 +181,8 @@ const hedefler = seritSirasi.map(id => hizmetler.find(h => h.id === id)!); // Y�
   <!-- 1 · the goals as words at poster size; pointing at one opens its photograph on the slant -->
   <section class="hg" aria-labelledby="hg-baslik">
     <div class="hg__head">
-      <h2 class="hs-h2" id="hg-baslik" data-rise>Yüksek efor, hızlı sonuç</h2>
-      <p data-rise>{isletme.adres.il} {isletme.adres.ilce}'daki EMS stüdyomuzda zayıflama, incelme, sıkılaşma, kas geliştirme ve bel-boyun ağrıları için çalışıyoruz. Her hedefte kıyafetteki farklı pedler çalışır; hangisi sana uygun, <a href="/hizmetler">hizmetlerde</a> ayrıntısıyla anlattık.</p>
+      <h2 class="hs-h2" id="hg-baslik" data-rise>Yüksek efor, kısa seans</h2>
+      <p data-rise>{isletme.adres.il} {isletme.adres.ilce}'daki EMS stüdyomuzda zayıflama, incelme, sıkılaşma, kas geliştirme ve bel-boyun ağrıları için çalışıyoruz. Spor salonuna ya da fitness merkezine düzenli vakit ayıramıyorsan, seansların hoca eşliğinde yaklaşık 25 dakika sürer. Her hedefte kıyafetteki farklı pedler çalışır; hangisi sana uygun, <a href="/hizmetler">hizmetlerde</a> ayrıntısıyla anlattık.</p>
     </div>
     <!-- tall photographs side by side; the one pointed at opens wide, the others make room -->
     <div class="gcs">
@@ -268,7 +274,7 @@ const hedefler = seritSirasi.map(id => hizmetler.find(h => h.id === id)!); // Y�
       </div>
       <div class="hp__grid">
         <a class="hp__feat" href={`/blog/${sonYazi.id}`} data-rise>
-          <span class="hp__img"><img src={sonYazi.data.kapak} alt={sonYazi.data.kapakAlt} width="2000" height="1500" loading="lazy" decoding="async"></span>
+          <span class="hp__img"><img {...kapakGorsel(sonYazi.data.kapak)} sizes="(max-width: 860px) 100vw, 55vw" alt={sonYazi.data.kapakAlt} width="2000" height="1500" loading="lazy" decoding="async"></span>
           <span class="hp__date">{tarihYaz(sonYazi.data.tarih)}</span>
           <span class="hp__title">{sonYazi.data.baslik}</span>
           <span class="hp__desc">{sonYazi.data.aciklama}</span>
@@ -277,7 +283,7 @@ const hedefler = seritSirasi.map(id => hizmetler.find(h => h.id === id)!); // Y�
           {digerYazilar.map(y => (
             <li data-rise>
               <a href={`/blog/${y.id}`}>
-                <span class="hp__thumb"><img src={y.data.kapak} alt={y.data.kapakAlt} width="2000" height="1500" loading="lazy" decoding="async"></span>
+                <span class="hp__thumb"><img {...kapakGorsel(y.data.kapak)} sizes="170px" alt={y.data.kapakAlt} width="2000" height="1500" loading="lazy" decoding="async"></span>
                 <span class="hp__row">
                   <span class="hp__date">{tarihYaz(y.data.tarih)}</span>
                   <span class="hp__title hp__title--s">{y.data.baslik}</span>
@@ -791,8 +797,11 @@ pin.addEventListener('wheel', e => {
   if (Math.abs(acc) > 40) { go(current + Math.sign(acc)); acc = 0; lock = now + 500; }
 }, { passive: false });
 
-// the 3D mannequin loads only when the story is near, and never before the page has finished loading
-// and gone quiet, so it cannot hold up the first screen; the SVG figure stays as the fallback
+// the 3D mannequin (~650 KB with its engine) loads only when it is needed: on the visitor's first move
+// (scroll, swipe, wheel, key or tap; on this page the first scroll also starts the roar, which gives it about
+// 4 s before the story is on screen) or when the story itself comes into view. Never before the page has
+// finished loading and gone quiet, so it cannot hold up the first screen; the SVG figure stays as the fallback.
+// A visitor who only looks at the first screen no longer downloads it at all.
 const holder = $('ems-3d');
 const settled = new Promise(r => {
   const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(() => r(), { timeout: 800 }) : setTimeout(r, 200));
@@ -801,9 +810,8 @@ const settled = new Promise(r => {
 const gl = 'WebGL2RenderingContext' in window;
 if (gl) {
   let started = false;
-  new IntersectionObserver(async ([e]) => {
-    if (ems3d) ems3d.setActive(e.isIntersecting);
-    if (!e.isIntersecting || started) return;
+  const start = async () => {
+    if (started) return;
     started = true;
     try {
       await settled;
@@ -818,7 +826,12 @@ if (gl) {
       holder.parentElement.classList.remove('is-3d-wait');
       console.warn('3D figür yüklenemedi, çizim kullanılıyor', err);
     }
-  }, { rootMargin: '600px 0px' }).observe(section);
+  };
+  for (const t of ['scroll', 'wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(t, start, { once: true, passive: true });
+  // the story actually on screen (a section that only touches the bottom edge does not count)
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) start(); }, { rootMargin: '0px 0px -1px 0px' }).observe(section);
+  // the engine draws only while the story is near (as before)
+  new IntersectionObserver(([e]) => { if (ems3d) ems3d.setActive(e.isIntersecting); }, { rootMargin: '600px 0px' }).observe(section);
 }
 </script>
 </Base>

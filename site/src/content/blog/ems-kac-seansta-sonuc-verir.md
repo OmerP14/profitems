@@ -2,6 +2,7 @@
 baslik: "EMS kaç seansta sonuç verir?"
 aciklama: "EMS kaç seansta sonuç verir, haftada kaç kez yapılır? Araştırmaların ve uluslararası EMS yönergesinin söyledikleri. Konya Profit EMS'ten sade bir anlatım."
 tarih: 2026-12-09
+guncelleme: 2026-12-15
 kapak: /img/blog/ems-yelek.jpg
 kapakAlt: "Gövdesinde EMS yeleği, elinde halterle duran bir kadın"
 ---
@@ -34,13 +35,13 @@ Bilim insanları 2016'da tüm vücut EMS için güvenli ve etkili uygulama öner
 
 Yönergenin sıklıkla ilgili söyledikleri:
 
-1. **Haftada 1–2 seans yaygın.** Araştırmalarda en çok kullanılan düzen haftada bir ya da iki seans. Yönerge, haftada ortalama 1,5 seansın birçok çalışmayla desteklendiğini belirtiyor.
-2. **İlk haftalar alışma dönemi.** Yeni başlayanlarda ilk 8–10 hafta, uyarının şiddeti daha düşük tutulur ve yavaş yavaş artırılır.
-3. **Seanslar arasında dinlenme.** Kaslar yoğun bir seanstan sonra toparlanmak için birkaç güne ihtiyaç duyar. Bu yüzden seanslar art arda günlere değil, haftaya yayılır.
+1. **İlk 8–10 hafta: haftada en fazla 1 seans.** Yönergeye göre yeni başlayanlar bu alışma döneminde haftada en fazla bir seans yapar. Bu dönemde tüm vücut EMS uygulaması 20 dakikayı aşmamalıdır. Uyarının şiddeti düşük başlar ve yavaş yavaş artırılır.
+2. **Sonrasında: yoğun seanslar arasında en az 4 gün.** Alışma döneminden sonra, yoğun geçen iki seans arasında en az 4 gün ara bırakılması öneriliyor. Kaslar toparlanmak için bu zamana ihtiyaç duyar; bu yüzden seanslar art arda günlere değil, haftaya yayılır.
+3. **Araştırmalardaki düzen.** Yönerge, sporcu olmayan yetişkinlerde haftada ortalama 1,5 seansın birçok çalışmayla desteklendiğini belirtiyor.
 
 Yani EMS'te "ne kadar çok, o kadar iyi" kuralı geçerli değil. Kaslar seans sırasında yoğun çalışır ve toparlanmak için zamana ihtiyaç duyar. Sonuç da bu toparlanma sırasında oluşur.
 
-Profit EMS'te seanslar genellikle 25 dakika sürer ve çoğu kişi haftada 2 kez gelir. Kesin planı ilk görüşmede, hedefini ve sağlık durumunu konuşarak birlikte belirliyoruz.
+Profit EMS'te seanslar genellikle 25 dakika sürer. Kaç seansla başlayacağını ve sıklığın ne zaman artırılabileceğini ilk görüşmede, hedefini ve sağlık durumunu konuşarak birlikte belirliyoruz.
 
 ## Neden ilk haftalarda yavaş başlanıyor?
 
@@ -50,7 +51,7 @@ Bu yaklaşımın sana pratik yansıması şöyle:
 
 - **Uyarı düşük başlar.** İlk seansta cihaz düşük bir seviyede açılır ve rahat ettiğin noktaya kadar yavaş yavaş artırılır.
 - **Seans eğitmenle yapılır.** Yönerge, eğitmenin tüm seanslarda fiziksel olarak orada olmasını vazgeçilmez sayıyor. Eğitmensiz ya da uzaktan yapılan EMS'e karşı açıkça uyarıyor.
-- **Sağlık durumu sorulur.** Başlamadan önce bir sağlık sorgulaması yapılması öneriliyor. EMS'yi kalp pili olan kişiler yapmamalı. Bir sağlık sorunun varsa önce doktoruna danışmalısın.
+- **Sağlık durumu sorulur.** Başlamadan önce bir sağlık sorgulaması yapılması öneriliyor. Kalp pili, hamilelik ya da kalp ritim bozukluğu gibi bazı durumlarda EMS yapılmaz; hangi durumların engel olduğunu [EMS herkese uygun mu?](/ems-nedir#kimler) sorusunda bulabilirsin. Bir sağlık sorunun varsa önce doktoruna danışmalısın.
 
 Bizde de ilk seansta uyarı düşük başlar ve rahatsız olursan hemen düşürülür. Seansın nasıl geçtiğini [İlk EMS seansına hazırlık](/blog/ilk-ems-seansina-hazirlik) yazısında adım adım anlattık.
 
@@ -87,7 +88,7 @@ Beş hedefin her birinde hangi bölgelerin çalıştığını [Hizmetler](/hizme
 
 - EMS'in kas kütlesi, vücut yağı ve kuvvet üzerinde olumlu etkisi araştırmalarla destekleniyor.
 - Sonuç seanslarla değil, haftalarla ölçülür. Çalışmalar 4 ile 54 hafta arasında sürdü.
-- Araştırmalarda en yaygın düzen haftada 1–2 seans. İlk haftalarda uyarı düşük tutulur, seanslar arasında dinlenmek gerekir.
+- Yönergeye göre ilk 8–10 hafta haftada en fazla 1 seans yapılır; sonrasında yoğun seanslar arasında en az 4 gün ara bırakılır.
 - Düzen, beslenme ve eğitmen eşliği sonucu belirleyen en önemli üç şey.
 
 Konya'da EMS'e başlamayı düşünüyorsan, hedefine uygun planı birlikte çıkaralım. [Konya EMS stüdyomuz](/) Selçuklu'da, her gün 10:00–22:00 açık. Randevu için WhatsApp'tan yazman yeterli.
@@ -100,7 +101,7 @@ Kaslarının yoğun çalıştığını ilk seansta hissedersin. İlk seanslardan
 
 ### Haftada 3 kez EMS yapılır mı?
 
-Genelde önerilmez. Araştırmalarda en yaygın düzen haftada 1–2 seans; kaslar seanslar arasında birkaç gün toparlanmalı. Bizde çoğu kişi haftada 2 kez gelir, sıklığı hedefine göre birlikte belirleriz.
+Önerilmez. Yönergeye göre ilk 8–10 haftada haftada en fazla 1 seans yapılır; sonrasında da yoğun seanslar arasında en az 4 gün ara bırakılır. Sıklığı hedefine ve sağlık durumuna göre birlikte belirleriz.
 
 ### EMS'i bırakınca sonuçlar kaybolur mu?
 

@@ -50,15 +50,15 @@ const hizmetVerisi = Astro.site ? {
       <p class="h-show__zones"><strong>Çalışan bölgeler</strong><span>{hizmetler[0].bolgeler}</span></p>
     </div>
     <div class="h-hero__text">
-      <h1 class="h-hero__title" id="hizmetler-baslik">
+      <h1 class="h-hero__title ilk-baslik" id="hizmetler-baslik">
         <span class="h-hero__kicker">{isletme.adres.il} EMS hizmetleri</span>{" "}
         <span class="line"><span>Hedefini</span></span>{" "}
         <span class="line"><span>seç</span></span>
       </h1>
-      <p class="h-hero__lead" data-rise>{isletme.adres.il} {isletme.adres.ilce}'daki stüdyomuzda beş hedef için EMS antrenmanı. Her hedefte kıyafetteki farklı pedler çalışır.</p>
+      <p class="h-hero__lead" data-ilk>{isletme.adres.il} {isletme.adres.ilce}'daki stüdyomuzda beş hedef için EMS antrenmanı. Her hedefte kıyafetteki farklı pedler çalışır.</p>
       <nav aria-label="Hizmetler">
         <ul class="h-hero__list">
-          {hizmetler.map((h, i) => <li data-rise><a class:list={{ 'is-on': i === 0 }} href={`#${h.id}`} data-id={h.id} data-bolgeler={h.bolgeler}>{ad(h)}</a></li>)}
+          {hizmetler.map((h, i) => <li data-ilk style={`--gecikme:${(0.23 + i * 0.08).toFixed(2)}s`}><a class:list={{ 'is-on': i === 0 }} href={`#${h.id}`} data-id={h.id} data-bolgeler={h.bolgeler}>{ad(h)}</a></li>)}
         </ul>
       </nav>
     </div>
@@ -270,9 +270,8 @@ const hizmetVerisi = Astro.site ? {
   .btn--ghost { background: rgba(0, 0, 0, .18); color: #fff; }
   .btn--ghost:hover { background: rgba(0, 0, 0, .32); }
 
-  :global(.js) .h-hero__title .line > span { transform: translateY(105%); }
   :global(.js) [data-rise] { opacity: 0; transform: translateY(22px); }
-  :global(.is-in) .h-hero__title .line > span, :global(.is-in) [data-rise] { opacity: 1; transform: none; transition: transform .8s var(--ease-out), opacity .8s; }
+  :global(.is-in) [data-rise] { opacity: 1; transform: none; transition: transform .8s var(--ease-out), opacity .8s; }
 
   @media (max-width: 860px) {
     /* on a phone: the words first, then the chosen goal's photograph as a wide slanted window
@@ -313,9 +312,9 @@ import { animate, stagger, inView } from 'motion';
 window.__motion = true;
 {
   const ease = [0.22, 1, 0.36, 1];
-  animate('.h-hero__title .line > span', { y: ['105%', '0%'] }, { type: 'spring', stiffness: 140, damping: 20, delay: stagger(0.09) });
+  // the headline, the lead and the list come in with plain CSS (global.css, .ilk-baslik / [data-ilk])
   animate('.h-hero__band', { x: ['40%', '0%'] }, { duration: 1.1, ease });
-  document.querySelectorAll('.h-hero, .s-a, .s-b, .s-c, .s-d, .h-cta').forEach(block => {
+  document.querySelectorAll('.s-a, .s-b, .s-c, .s-d, .h-cta').forEach(block => {
     inView(block, () => {
       animate(block.querySelectorAll('[data-rise]'), { opacity: [0, 1], y: [22, 0] }, { duration: 0.7, ease, delay: stagger(0.08, { startDelay: 0.15 }) });
     }, { amount: 0.15 });

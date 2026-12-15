@@ -1,24 +1,43 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
-import { yazilar, okumaSuresi, tarihYaz } from '../../data/blog';
+import { yazilar, okumaSuresi, tarihYaz, kapakGorsel } from '../../data/blog';
 
-const [son, ...digerleri] = await yazilar();
+const tumu = await yazilar();
+const [son, ...digerleri] = tumu;
+// the blog and its posts for Google, published by the studio described in layouts/Base.astro
+const blogVerisi = Astro.site ? {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': new URL('/blog#blog', Astro.site).href,
+  name: 'Profit EMS Blog',
+  url: new URL('/blog', Astro.site).href,
+  inLanguage: 'tr-TR',
+  publisher: { '@id': new URL('/#isletme', Astro.site).href },
+  blogPost: tumu.map(y => ({
+    '@type': 'BlogPosting',
+    headline: y.data.baslik,
+    url: new URL(`/blog/${y.id}`, Astro.site).href,
+    datePublished: y.data.tarih.toISOString().slice(0, 10),
+    dateModified: (y.data.guncelleme ?? y.data.tarih).toISOString().slice(0, 10),
+  })),
+} : null;
 ---
 <Base yol="/blog">
+{blogVerisi && <script slot="head" type="application/ld+json" set:html={JSON.stringify(blogVerisi)} />}
 <Nav tema="acik" />
 
 <main>
   <!-- first screen: the page name, then the newest post at full weight -->
   <section class="b-hero" aria-labelledby="blog-baslik">
     <div class="b-hero__head">
-      <h1 class="b-hero__title" id="blog-baslik"><span class="line"><span>Blog</span></span></h1>
-      <p class="b-hero__lead" data-rise>EMS, antrenman ve stüdyomuz üzerine yazılar. Her biri tek bir soruya cevap veriyor.</p>
+      <h1 class="b-hero__title ilk-baslik" id="blog-baslik"><span class="line"><span>Blog</span></span></h1>
+      <p class="b-hero__lead" data-ilk style="--gecikme:.2s">EMS, antrenman ve stüdyomuz üzerine yazılar. Her biri tek bir soruya cevap veriyor.</p>
     </div>
 
     {son && (
-      <a class="feat" href={`/blog/${son.id}`} data-rise>
-        <figure class="feat__img"><img src={son.data.kapak} alt={son.data.kapakAlt} width="1440" height="1080" decoding="async" fetchpriority="high"></figure>
+      <a class="feat" href={`/blog/${son.id}`} data-ilk style="--gecikme:.28s">
+        <figure class="feat__img"><img {...kapakGorsel(son.data.kapak)} sizes="(max-width: 860px) 100vw, 60vw" alt={son.data.kapakAlt} width="1440" height="1080" decoding="async" fetchpriority="high"></figure>
         <div class="feat__text">
           <h2>{son.data.baslik}</h2>
           <p>{son.data.aciklama}</p>
@@ -36,7 +55,7 @@ const [son, ...digerleri] = await yazilar();
         {digerleri.map(y => (
           <li data-rise>
             <a href={`/blog/${y.id}`}>
-              <img src={y.data.kapak} alt={y.data.kapakAlt} width="1440" height="1080" loading="lazy" decoding="async">
+              <img {...kapakGorsel(y.data.kapak)} sizes="(max-width: 860px) 100vw, 220px" alt={y.data.kapakAlt} width="1440" height="1080" loading="lazy" decoding="async">
               <span class="rest__text">
                 <span class="rest__title">{y.data.baslik}</span>
                 <span class="rest__desc">{y.data.aciklama}</span>
@@ -100,9 +119,8 @@ const [son, ...digerleri] = await yazilar();
   .rest__list a:hover { background: var(--surface); }
   .rest__list a:hover .rest__title { color: var(--accent-deep); }
 
-  :global(.js) .b-hero__title .line > span { transform: translateY(105%); }
   :global(.js) [data-rise] { opacity: 0; transform: translateY(22px); }
-  :global(.is-in) .b-hero__title .line > span, :global(.is-in) [data-rise] { opacity: 1; transform: none; transition: transform .8s var(--ease-out), opacity .8s; }
+  :global(.is-in) [data-rise] { opacity: 1; transform: none; transition: transform .8s var(--ease-out), opacity .8s; }
 
   @media (max-width: 860px) {
     .b-hero { padding-bottom: 72px; }
@@ -124,8 +142,8 @@ import { animate, stagger, inView } from 'motion';
 window.__motion = true;
 {
   const ease = [0.22, 1, 0.36, 1] as const;
-  animate('.b-hero__title .line > span', { y: ['105%', '0%'] }, { type: 'spring', stiffness: 140, damping: 20 });
-  document.querySelectorAll('.b-hero, .rest').forEach(block => {
+  // the headline, the lead and the newest post come in with plain CSS (global.css, .ilk-baslik / [data-ilk])
+  document.querySelectorAll('.rest').forEach(block => {
     inView(block, () => {
       animate(block.querySelectorAll('[data-rise]'), { opacity: [0, 1], y: [22, 0] }, { duration: 0.7, ease, delay: stagger(0.08, { startDelay: 0.2 }) });
     }, { amount: 0.1 });

@@ -12,8 +12,11 @@ export const seansAkisi = [
   { baslik: 'Seans biter', metin: 'Kıyafet çıkarılır. Gün içinde bol su içmeni öneririz.' },
 ];
 
-// EMS'yi kimler yapabilir: işletmenin cümlesi. Değişirse sadece burayı düzenle; SSS, asistan buradan beslenir.
-export const kimlerYapabilir = "EMS'yi kalp pili olan kişiler hariç, spor geçmişi olmayanlar da dahil herkes yapabilir.";
+// EMS'yi kimler yapabilir. Değişirse sadece burayı düzenle; SSS, asistan buradan beslenir.
+// Kaynak: DIN 33961-5 mutlak ve göreli kontrendikasyonları (Kemmler ve ark., Dtsch Z Sportmed 2019;70:278–282, Tablo 1–2)
+// ve göreli kontrendikasyonda yazılı hekim onayı (Kemmler ve ark., Front Physiol 2023;14:1174103, 4.2/5).
+// Diyabet ve kanser için güncel değerlendirme: https://doi.org/10.3389/fspor.2024.1371723
+export const kimlerYapabilir = "EMS herkese uygun değildir. Kalp pili ya da vücutta elektronik implant, hamilelik, kalp ritim bozukluğu, tedavi edilmemiş yüksek tansiyon, epilepsi gibi nörolojik hastalıklar, kanama bozuklukları, karın ya da kasık fıtığı ve ateşli ya da iltihaplı akut hastalıklar, EMS stüdyoları için hazırlanan DIN 33961-5 standardında EMS'e engel durumlar arasında sayılıyor. Diyabet, kanser, kalp-damar ya da böbrek hastalığı, fıtıklaşmış disk gibi durumlarda başlamadan önce doktor onayı gerekir. Randevu alırken sağlık durumunu ve düzenli kullandığın ilaçları mutlaka söyle; durumuna göre önce bir doktorun ya da uzmanın değerlendirmesi gerekebilir.";
 
 export const sss = [
   {
@@ -22,7 +25,7 @@ export const sss = [
   },
   {
     soru: 'Daha önce hiç spor yapmadım, EMS yapabilir miyim?',
-    cevap: 'Evet. Seanstaki hareketler squat, lunge gibi basit hareketlerdir ve uyarının şiddeti sana göre ayarlanır.',
+    cevap: 'Spor geçmişi şart değil. Önce sağlık durumunun EMS için uygun olup olmadığı değerlendirilir. Seanstaki hareketler squat, lunge gibi basit hareketlerdir ve uyarının şiddeti sana göre ayarlanır.',
   },
   {
     soru: 'EMS tek başına kilo verdirir mi?',
@@ -42,7 +45,13 @@ export const sss = [
   },
   {
     soru: 'Bir seans ne kadar sürer, haftada kaç kez gelmeliyim?',
-    cevap: 'Seanslarımız genellikle 25 dakika sürer ve çoğu kişi haftada 2 kez gelir. Kesin planı hedefine göre birlikte belirleriz; senin için en uygun planı öğrenmek için WhatsApp\'tan yazabilirsin.',
+    // Sıklık: Kemmler ve ark., Front Physiol 2023;14:1174103, 4.4/6–7
+    cevap: 'Seanslarımız genellikle 25 dakika sürer. Uluslararası yönerge ilk 8–10 hafta boyunca haftada en fazla bir seans önerir. Bu dönemde düşük şiddetle başlanmalı ve tüm vücut EMS uygulaması 20 dakikayı aşmamalıdır. Sonrasında yoğun seanslar arasında en az 4 gün ara bırakılmalıdır. Planını hedefine ve sağlık durumuna göre birlikte belirleriz; bilgi almak için WhatsApp\'tan yazabilirsin.',
+  },
+  {
+    // Dünya Sağlık Örgütü 2020 fiziksel aktivite yönergesi (Bull ve ark., Br J Sports Med 2020;54:1451–1462)
+    soru: 'EMS, spor salonu ya da fitness antrenmanının yerini tutar mı?',
+    cevap: "Tam olarak değil; ikisi farklı şeyler. EMS seansında kasların hareket ederken pedlerden gelen uyarıyla daha yoğun çalışır ve seans hoca eşliğinde yaklaşık 25 dakika sürer. Dünya Sağlık Örgütü yetişkinlere haftada en az 150 dakika orta tempolu hareket (tempolu yürüyüş gibi) ve haftada en az 2 gün kas güçlendirme öneriyor. EMS seansı bunun kas güçlendirme tarafında yer alabilir; yürüyüş gibi günlük hareketin yerine geçmez. Spor salonuna da gidiyorsan EMS'i programına nasıl ekleyeceğini hocanla birlikte planlayabilirsin.",
   },
   {
     soru: 'Bel ya da boyun ağrım var, EMS yapabilir miyim?',

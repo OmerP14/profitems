@@ -39,7 +39,8 @@ const isletmeVerisi = {
   description: seo['/'].aciklama,
   ...(Astro.site ? { '@id': new URL('/#isletme', Astro.site).href, image: new URL('/img/paylasim.jpg', Astro.site).href, logo: new URL('/img/logo-google.png', Astro.site).href } : {}),
   alternateName: ['Pro Fit EMS', `${isletme.adres.il} EMS stüdyosu`],
-  areaServed: { '@type': 'City', name: 'Konya' },
+  // the city, and the district the studio is in (both from the address)
+  areaServed: [{ '@type': 'City', name: isletme.adres.il }, { '@type': 'AdministrativeArea', name: isletme.adres.ilce }],
   // the five goals as the services Google can match to "Konya EMS zayıflama" and the like
   makesOffer: hizmetler.map(h => ({
     '@type': 'Offer',

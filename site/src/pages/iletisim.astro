@@ -15,13 +15,13 @@ const acikGen = ((saat(kapanis) - saat(acilis)) / 24) * 100;
 <main>
   <!-- first screen: the page name at poster size; on the right, today drawn as a 24-hour strip -->
   <section class="reach" aria-labelledby="iletisim-baslik">
-    <h1 class="reach__title" id="iletisim-baslik">
+    <h1 class="reach__title ilk-baslik" id="iletisim-baslik">
       <span class="line"><span>Bize</span></span>{" "}
       <span class="line"><span>ulaş</span></span>
     </h1>
 
     <div class="reach__side">
-      <div class="day" data-rise>
+      <div class="day" data-ilk style="--gecikme:.2s">
         <p class="day__status" id="durum" aria-live="polite">{isletme.saatler.metin} açığız.</p>
         <div class="day__strip" style={`--bas:${acikBas}%; --gen:${acikGen}%`} aria-hidden="true">
           <span class="day__open"></span>
@@ -32,12 +32,12 @@ const acikGen = ((saat(kapanis) - saat(acilis)) / 24) * 100;
         </div>
       </div>
 
-      <a class="wa" data-rise href={whatsappLinki('Merhaba, randevu almak istiyorum.')} target="_blank" rel="noopener">
+      <a class="wa" data-ilk style="--gecikme:.28s" href={whatsappLinki('Merhaba, randevu almak istiyorum.')} target="_blank" rel="noopener">
         <WhatsAppIcon />
         <span>WhatsApp'tan yaz</span>
       </a>
 
-      <div class="alt" data-rise>
+      <div class="alt" data-ilk style="--gecikme:.36s">
         <a href={`tel:${isletme.telefonUluslararasi}`}><small>Ara</small>{isletme.telefon}</a>
         <a href={isletme.instagram} target="_blank" rel="noopener"><small>Instagram</small>{isletme.instagramKullanici}</a>
       </div>
@@ -48,7 +48,7 @@ const acikGen = ((saat(kapanis) - saat(acilis)) / 24) * 100;
   <section class="find" aria-labelledby="bul-baslik">
     <div class="find__left">
       <h2 id="bul-baslik" data-rise>Nasıl bulunur?</h2>
-      <p class="find__lead" data-rise>{isletme.ad}, {isletme.adres.il} {isletme.adres.ilce}'da Kılınçarslan Mahallesi'ndeki EMS stüdyosu. Şefik Can Caddesi'nde, {isletme.adres.tarif}. {isletme.saatler.metin} açığız, hafta sonu da. Randevu için WhatsApp'tan yazman ya da araman yeterli; seansın günü ve saati telefonuna SMS ile gelir.</p>
+      <p class="find__lead" data-rise>{isletme.ad}, {isletme.adres.il} {isletme.adres.ilce}'da Kılınçarslan Mahallesi'ndeki EMS stüdyosu. Şefik Can Caddesi'nde, {isletme.adres.tarif}. {isletme.saatler.metin} açığız, hafta sonu da. Randevu için WhatsApp'tan yazman ya da araman yeterli; seansın günü ve saati telefonuna SMS ile gelir. Hangi hedef için geleceğine karar vermediysen <a href="/hizmetler">hizmetlerimize</a>, EMS'i ilk kez deneyeceksen <a href="/blog/ilk-ems-seansina-hazirlik">ilk seansa hazırlık</a> yazımıza göz at.</p>
       <div class="slip" data-rise>
         <ol class="slip__rows">
           <li><span>{isletme.adres.il}, {isletme.adres.ilce}</span><i></i><span>Kılınçarslan Mah.</span></li>
@@ -212,9 +212,8 @@ const acikGen = ((saat(kapanis) - saat(acilis)) / 24) * 100;
   .plaque__img img { display: block; width: min(520px, 100%, 62svh); height: auto; aspect-ratio: 856 / 1000; }
 
   /* ---------- entrances (only when script runs) ---------- */
-  :global(.js) .reach__title .line > span { transform: translateY(105%); }
   :global(.js) [data-rise] { opacity: 0; transform: translateY(22px); }
-  :global(.is-in) .reach__title .line > span, :global(.is-in) [data-rise] { opacity: 1; transform: none; transition: transform .8s var(--ease-out), opacity .8s; }
+  :global(.is-in) [data-rise] { opacity: 1; transform: none; transition: transform .8s var(--ease-out), opacity .8s; }
 
   @media (min-width: 1921px), (min-width: 1200px) and (min-resolution: 2dppx) {
     .reach { background-image: url(/img/iletisim-4k.jpg); }
@@ -265,10 +264,10 @@ import { animate, stagger, inView } from 'motion';
 (window as any).__motion = true;
 {
   const ease = [0.22, 1, 0.36, 1] as const;
-  animate('.reach__title .line > span', { y: ['105%', '0%'] }, { type: 'spring', stiffness: 140, damping: 20, delay: stagger(0.09) });
+  // the headline and the first screen's blocks come in with plain CSS (global.css, .ilk-baslik / [data-ilk])
   // signature: the open hours fill the strip from opening time to closing time
   animate('.day__open', { scaleX: [0, 1] }, { duration: 1.2, ease, delay: 0.5 });
-  document.querySelectorAll('.reach, .find, .plaque').forEach(block => {
+  document.querySelectorAll('.find, .plaque').forEach(block => {
     inView(block, () => {
       animate(block.querySelectorAll('[data-rise]'), { opacity: [0, 1], y: [22, 0] }, { duration: 0.7, ease, delay: stagger(0.08, { startDelay: 0.2 }) });
     }, { amount: 0.15 });

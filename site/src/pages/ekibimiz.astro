@@ -5,19 +5,42 @@ import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { isletme, whatsappLinki } from '../data/isletme';
 import { ekip, hocaSayisiYazi } from '../data/ekip';
 
+const mobilFoto = '/img/ekip/melisa-mobil.avif';
+const fotoSrcset = (h: (typeof ekip)[number]) => `/img/ekip/${h.id}-560.webp 560w, /img/ekip/${h.id}-720.webp 720w, /img/ekip/${h.id}.webp ${h.fotoGenislik}w`;
+// a transparent pixel holding the place of a photograph that starts loading a moment later
+const bosGorsel = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const randevu = (h: (typeof ekip)[number]) => ({ mesaj: `Merhaba, ${h.ad} ile EMS seansı için bilgi almak istiyorum.`, etiket: `${h.kisaAd} ile randevu al` });
 const belgeAlt = (ad: string, b: (typeof ekip)[number]['belgeler'][number]) =>
   `${ad} adına düzenlenmiş belge: ${b.baslik}, ${b.kurum}${b.kod ? `, ${b.kodEtiket!.toLowerCase()} ${b.kod}` : ''}`;
+
+// the coaches for Google, as the studio's staff: only what this page shows (name, title, photo and the certificates
+// pictured below, with the body that issued them); the business itself is the one described in layouts/Base.astro
+const ekipVerisi = Astro.site ? {
+  '@context': 'https://schema.org',
+  '@type': 'HealthClub',
+  '@id': new URL('/#isletme', Astro.site).href,
+  name: isletme.ad,
+  employee: ekip.filter(h => h.ad).map(h => ({
+    '@type': 'Person',
+    name: h.ad,
+    jobTitle: h.unvan,
+    image: new URL(`/img/ekip/${h.id}-720.webp`, Astro.site).href,
+    url: new URL(`/ekibimiz#belge-${h.id}`, Astro.site).href,
+    hasCredential: h.belgeler.map(b => ({ '@type': 'EducationalOccupationalCredential', name: b.baslik, recognizedBy: { '@type': 'Organization', name: b.kurum } })),
+  })),
+} : null;
 ---
 <Base yol="/ekibimiz">
+{ekipVerisi && <script slot="head" type="application/ld+json" set:html={JSON.stringify(ekipVerisi)} />}
+{ekip[0].id === 'melisa' && <link slot="head" rel="preload" as="image" type="image/avif" media="(max-width: 860px)" href={mobilFoto} fetchpriority="high" />}
 <Nav tema="acik" />
 
 <main>
   <section class="k-hero" aria-labelledby="ekip-baslik">
-    <h1 class="k-hero__title" id="ekip-baslik">
+    <h1 class="k-hero__title ilk-baslik" id="ekip-baslik">
       <span class="line"><span>Ekibimiz</span></span>
     </h1>
-    <p class="k-hero__lead" data-rise>{isletme.adres.ilce}'daki stüdyomuzda seanslarımızı {hocaSayisiYazi} hocamız yönetir. Onları tanı, hangisiyle çalışacağını sen seç, ona yaz.</p>
+    <p class="k-hero__lead" data-ilk style="--gecikme:.25s">{isletme.adres.ilce}'daki stüdyomuzda seanslarımızı {hocaSayisiYazi} hocamız yönetir. Onları tanı, hangisiyle çalışacağını sen seç, ona yaz.</p>
   </section>
 
   <!-- the logo's slash, once per coach: one slanted panel each, the red showing through the seams.
@@ -26,7 +49,18 @@ const belgeAlt = (ad: string, b: (typeof ekip)[number]['belgeler'][number]) =>
     <ul class="trio">
       {ekip.map((h, i) => (
         <li class:list={['trio__p', { 'is-on': i === 0 }]} data-i={i}>
-          <img class="trio__img" src={`/img/ekip/${h.id}.webp`} srcset={`/img/ekip/${h.id}-720.webp 720w, /img/ekip/${h.id}.webp ${h.fotoGenislik}w`} sizes="(max-width: 860px) 70vw, 50vw" alt={`${h.ad}, ${h.unvan}`} width={h.fotoGenislik} height={h.fotoYukseklik} style={`object-position:${h.odak}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async">
+          {i === 0 ? (
+            <picture>
+              {h.id === 'melisa' && <source media="(max-width: 860px)" type="image/avif" srcset={mobilFoto}>}
+              <img class="trio__img" src={`/img/ekip/${h.id}.webp`} srcset={fotoSrcset(h)} sizes="50vw" alt={`${h.ad}, ${h.unvan}`} width={h.fotoGenislik} height={h.fotoYukseklik} style={`object-position:${h.odak}`} loading="eager" fetchpriority="high" decoding="async">
+            </picture>
+          ) : (
+            <>
+              {/* the other coaches' photographs start once the first one, the page's largest picture, has arrived (script below) */}
+              <img class="trio__img" src={bosGorsel} data-src={`/img/ekip/${h.id}.webp`} data-srcset={fotoSrcset(h)} sizes="50vw" alt={`${h.ad}, ${h.unvan}`} width={h.fotoGenislik} height={h.fotoYukseklik} style={`object-position:${h.odak}`} decoding="async">
+              <noscript><img class="trio__img" src={`/img/ekip/${h.id}.webp`} srcset={fotoSrcset(h)} sizes="50vw" alt="" width={h.fotoGenislik} height={h.fotoYukseklik} style={`object-position:${h.odak}`} loading="lazy" decoding="async"></noscript>
+            </>
+          )}
           <span class="trio__kisa" aria-hidden="true">{h.kisaAd}</span>
           <h2 class="trio__ad">
             <button class="trio__sec" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`${h.id}-detay`} aria-label={h.ad}>{h.kisaAd}</button>
@@ -82,7 +116,10 @@ const belgeAlt = (ad: string, b: (typeof ekip)[number]['belgeler'][number]) =>
       <article class:list={['pano', { 'is-on': i === 0 }]} id={`belge-${h.id}`} role="tabpanel" aria-labelledby={`kbt-${h.id}`}>
         <figure class="polaroid">
           <a class="kb__a" href={`/img/ekip/${h.id}.webp`} data-lb data-w={h.fotoGenislik} data-h={h.fotoYukseklik} data-cap={`${h.ad} · ${h.unvan}`}>
-            <img src={`/img/ekip/${h.id}-720.webp`} alt={`${h.ad}, Profit EMS stüdyosunda`} width={h.fotoGenislik} height={h.fotoYukseklik} loading="lazy" decoding="async">
+            <picture>
+              {h.id === 'melisa' && <source media="(max-width: 860px)" type="image/avif" srcset={mobilFoto}>}
+              <img src={`/img/ekip/${h.id}-720.webp`} srcset={`/img/ekip/${h.id}-560.webp 560w, /img/ekip/${h.id}-720.webp 720w`} sizes="(max-width: 860px) 50vw, 300px" alt={`${h.ad}, Profit EMS stüdyosunda`} width={h.fotoGenislik} height={h.fotoYukseklik} loading="lazy" decoding="async">
+            </picture>
           </a>
           <figcaption>{h.ad}<small>{h.unvan}</small></figcaption>
         </figure>
@@ -184,6 +221,14 @@ const belgeAlt = (ad: string, b: (typeof ekip)[number]['belgeler'][number]) =>
     transition: flex-grow .75s cubic-bezier(.22, 1, .36, 1);
   }
   .trio__p + .trio__p { margin-left: calc(var(--seam) - var(--slant)); }
+  /* the panels slide up in turn from the first paint (plain CSS, like the headline: it used to wait for the Motion
+     script, which kept the first coach's photograph, the page's largest picture, hidden on slow phones) */
+  @keyframes trio-gel { from { opacity: 0; transform: translateY(60px); } }
+  .trio__p { animation: trio-gel .9s cubic-bezier(.22, 1, .36, 1) .3s backwards; }
+  .trio__p:nth-child(2) { animation-delay: .4s; }
+  .trio__p:nth-child(3) { animation-delay: .5s; }
+  .trio__p:nth-child(4) { animation-delay: .6s; }
+  @media (prefers-reduced-motion: reduce) { .trio__p { animation: none; } }
   /* outer corners sit 1px past the box so no red bleeds round the edge; only the slanted seams show it */
   .trio__p:first-child { clip-path: polygon(-1px -1px, calc(100% + 1px) -1px, calc(100% - var(--slant)) calc(100% + 1px), -1px calc(100% + 1px)); }
   .trio__p:not(:first-child):not(:last-child) { clip-path: polygon(var(--slant) -1px, calc(100% + 1px) -1px, calc(100% - var(--slant)) calc(100% + 1px), 0 calc(100% + 1px)); }
@@ -403,9 +448,8 @@ const belgeAlt = (ad: string, b: (typeof ekip)[number]['belgeler'][number]) =>
   .btn--ghost:hover { background: rgba(0, 0, 0, .32); }
 
   /* ---------- entrances (only when script runs) ---------- */
-  :global(.js) .k-hero__title .line > span { transform: translateY(105%); }
   :global(.js) [data-rise] { opacity: 0; transform: translateY(22px); }
-  :global(.is-in) .k-hero__title .line > span, :global(.is-in) [data-rise] { opacity: 1; transform: none; transition: transform .8s var(--ease-out), opacity .8s; }
+  :global(.is-in) [data-rise] { opacity: 1; transform: none; transition: transform .8s var(--ease-out), opacity .8s; }
 
   @media (max-width: 860px) {
     .k-hero { grid-template-columns: 1fr; padding: 6vh var(--margin) 48px; }
@@ -470,10 +514,7 @@ import { animate, stagger, inView } from 'motion';
 window.__motion = true;
 {
   const ease = [0.22, 1, 0.36, 1];
-  // one orchestrated entrance: the word rises, then the panels slide up in turn
-  animate('.k-hero__title .line > span', { y: ['105%', '0%'] }, { type: 'spring', stiffness: 140, damping: 20 });
-  animate('.k-hero [data-rise]', { opacity: [0, 1], y: [22, 0] }, { duration: 0.7, ease, delay: 0.25 });
-  animate('.trio__p', { opacity: [0, 1], y: [60, 0] }, { type: 'spring', stiffness: 120, damping: 20, delay: stagger(0.1, { startDelay: 0.3 }) });
+  // the word and the lead come in with plain CSS (global.css, .ilk-baslik / [data-ilk]); then the panels slide up in turn
   document.querySelectorAll('.kb__head, .kt, .k-cta').forEach(block => {
     inView(block, () => {
       animate(block.querySelectorAll('[data-rise]'), { opacity: [0, 1], y: [22, 0] }, { duration: 0.7, ease, delay: stagger(0.08, { startDelay: 0.1 }) });
@@ -483,6 +524,23 @@ window.__motion = true;
 </script>
 <script is:inline>
 setTimeout(() => { if (!window.__motion) document.body.classList.add('is-in'); }, 1500);
+
+// the other coaches' photographs wait for the first one, so on a slow line the page's largest picture has the connection to itself;
+// pointing at the panels, or four seconds, starts them anyway
+(() => {
+  const first = document.querySelector('.trio__p:first-child .trio__img');
+  const waiting = [...document.querySelectorAll('.trio__img[data-srcset]')];
+  let done = false;
+  const start = () => {
+    if (done) return; done = true;
+    waiting.forEach(img => { img.srcset = img.dataset.srcset; img.src = img.dataset.src; img.removeAttribute('data-srcset'); img.removeAttribute('data-src'); });
+  };
+  if (!first || first.complete) start();
+  else { first.addEventListener('load', start, { once: true }); first.addEventListener('error', start, { once: true }); }
+  const trio = document.querySelector('.trio');
+  trio?.addEventListener('pointerover', start, { once: true }); trio?.addEventListener('focusin', start, { once: true });
+  setTimeout(start, 4000);
+})();
 
 // choosing a coach: pointing at a panel, tabbing to it or tapping it widens it and shows their details underneath
 (() => {

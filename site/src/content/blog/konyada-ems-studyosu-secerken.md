@@ -2,6 +2,7 @@
 baslik: "Konya EMS stüdyosu nasıl seçilir?"
 aciklama: "Konya EMS stüdyosu ararken belge, eğitmen, sağlık sorgusu ve ilk seans gibi neye bakmalısın? 7 maddelik kontrol listesi, Profit EMS Selçuklu'dan."
 tarih: 2026-12-09
+guncelleme: 2026-12-15
 kapak: /img/blog/ems-antrenor.jpg
 kapakAlt: "EMS kıyafetli bir kadın bench üzerinde çalışırken antrenörü cihazı tabletten ayarlıyor"
 ---
@@ -116,7 +117,7 @@ Hayır. Uluslararası yönerge, eğitmen gözetimi olmadan ya da uzaktan yapıla
 
 ### Spor geçmişim yok, EMS'e başlayabilir miyim?
 
-Evet. EMS'yi kalp pili olan kişiler hariç, spor geçmişi olmayanlar da dahil herkes yapabilir. Seanstaki hareketler basittir ve uyarının şiddeti sana göre ayarlanır.
+Evet, EMS'e engel bir sağlık durumun yoksa spor geçmişi gerekmez. EMS herkese uygun değildir; engel olan durumları [EMS herkese uygun mu?](/ems-nedir#kimler) sorusunda bulabilirsin. Seanstaki hareketler basittir ve uyarının şiddeti sana göre ayarlanır.
 
 ## Kaynaklar
 
